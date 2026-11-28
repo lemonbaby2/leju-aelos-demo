@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小暖 · 乐聚 Aelos 动作控制台</title>
+<meta name="description" content="乐聚 Aelos Smart 人形机器人动作控制台 · 98 个官方动作 · 情绪陪伴">
+<style>
+:root{--bg:#fdf9f6;--card:#fff;--ink:#3a3436;--sub:#8b8085;--line:#f0e6e2;
+--pink:#ff8fab;--pink-l:#ffe4ec;--peach:#ffb07c;--mint:#7fd1ae;--mint-l:#e3f6ed;
+--lav:#b39ddb;--lav-l:#f0eafb;--yellow:#ffd166;--shadow:0 3px 14px rgba(200,150,150,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}
+header{background:linear-gradient(135deg,#fff0f5,#fff8f0);border-bottom:2px solid var(--pink-l);
+padding:14px 26px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:700}
+.logo{font-size:26px}
+.tag{font-size:11px;padding:4px 11px;border-radius:20px;background:var(--pink-l);color:#c2185b;font-weight:700}
+.spacer{flex:1}
+.meta{font-size:12px;color:var(--sub)}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 24px 80px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.nav button{display:flex;align-items:center;gap:7px;padding:10px 16px;border:2px solid var(--line);
+border-radius:16px;background:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.18s;color:var(--ink)}
+.nav button:hover{transform:translateY(-2px);border-color:var(--pink)}
+.nav button.on{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 4px 12px rgba(255,143,171,.35)}
+.nav .ic{font-size:17px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 15px;display:flex;align-items:center;gap:8px;font-weight:700}
+.gate{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;border:2px solid transparent}
+.pill.lock{background:#ffeaea;color:#c0392b;border-color:#ffcaca}
+.pill.dry{background:#fff4e0;color:#a86800;border-color:#ffe0a8}
+.pill.off{background:#f0f0f0;color:#888;border-color:#e0e0e0}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);
+padding:9px 16px;border-radius:12px;font-weight:600;transition:.16s}
+button:hover{border-color:var(--pink);transform:translateY(-1px)}
+button.primary{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 3px 10px rgba(255,143,171,.3)}
+button.sm{padding:6px 12px;font-size:12px;border-radius:10px}
+.cat-head{display:flex;align-items:center;gap:8px;margin:20px 0 12px;font-weight:700;font-size:15px}
+.cat-head .badge{font-size:11px;background:var(--lav-l);color:#6a4c93;padding:3px 10px;border-radius:12px}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:11px}
+.act{background:linear-gradient(160deg,#fff,#fffaf9);border:2px solid var(--line);border-radius:16px;
+padding:14px 8px;text-align:center;cursor:pointer;transition:.18s;position:relative}
+.act:hover{transform:translateY(-4px) scale(1.03);border-color:var(--pink);box-shadow:0 8px 20px rgba(255,143,171,.22)}
+.act:active{transform:scale(.96)}
+.act .em{font-size:30px;line-height:1.1}
+.act .nm{font-size:12.5px;font-weight:700;margin-top:7px}
+.act .en{font-size:9.5px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act .play{position:absolute;top:6px;right:7px;font-size:11px;opacity:0;transition:.2s}
+.act:hover .play{opacity:1}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px}
+.st{background:var(--bg);border-radius:14px;padding:12px}
+.st .k{font-size:11px;color:var(--sub)}
+.st .v{font-size:18px;font-weight:700}
+.note{font-size:12px;color:var(--sub);padding:10px 13px;background:#fff8e8;border-left:4px solid var(--yellow);border-radius:9px;margin-top:11px}
+.note.red{background:#ffeaea;border-left-color:#e74c3c;color:#a03028}
+.note.blue{background:var(--lav-l);border-left-color:var(--lav)}
+input[type=text]{flex:1;font:inherit;padding:10px 13px;border:2px solid var(--line);border-radius:12px;min-width:0}
+input[type=text]:focus{outline:none;border-color:var(--pink)}
+.inputrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.chat{height:220px;overflow-y:auto;background:#fffafc;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:85%;padding:8px 12px;border-radius:14px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:var(--pink);color:#fff}
+.msg.ai{align-self:flex-start;background:#fff;border:2px solid var(--line)}
+.msg.sys{align-self:center;background:#fff4e0;color:#a86800;font-size:11px;border-radius:20px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+background:#333;color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;font-weight:600;
+opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.banner{background:linear-gradient(135deg,#fff4e0,#ffe4ec);border:2px solid #ffd9a8;border-radius:16px;
+padding:14px 18px;margin-bottom:16px;font-size:13px}
+.banner b{color:#c2185b}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🌸</span>
+  <h1>小暖 · 乐聚 Aelos 动作控制台</h1>
+  <span class="tag">98 个官方动作</span>
+  <span class="spacer"></span>
+  <span class="meta" id="clock">--</span>
+</header>
+
+<div class="wrap">
+  <div class="banner">
+    🌐 <b>静态站</b>：全部界面与 98 个动作随时可浏览，不依赖机器人在线。
+    机器人实时数据可在「🏠 控制台」页填入地址接入。
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="on" data-p="acts"><span class="ic">🎮</span>动作广场</button>
+    <button data-p="dance"><span class="ic">💃</span>跳舞/可爱</button>
+    <button data-p="home"><span class="ic">🏠</span>控制台</button>
+    <button data-p="about"><span class="ic">ℹ️</span>说明</button>
+  </div>
+
+  <div class="page on" id="p-acts">
+    <section class="card">
+      <h2>🎮 全部 98 个官方动作 · 点击试试</h2>
+      <div class="cat-head"><span>🚶</span> 移动 <span class="badge">10 个</span></div><div class="acts"><div class="act" data-name="向前慢走1步" onclick="runAct(this,'向前慢走1步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向前慢走1步</div><div class="en">Walk forward slowly one step</div></div><div class="act" data-name="向前慢走3步" onclick="runAct(this,'向前慢走3步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向前慢走3步</div><div class="en">Walk forward slowly three steps</div></div><div class="act" data-name="向前快走1步" onclick="runAct(this,'向前快走1步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向前快走1步</div><div class="en">Walk forward quickly one step</div></div><div class="act" data-name="向前快走3步" onclick="runAct(this,'向前快走3步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向前快走3步</div><div class="en">Walk forward quickly three steps</div></div><div class="act" data-name="向后慢走1步" onclick="runAct(this,'向后慢走1步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向后慢走1步</div><div class="en">Walk backward slowly one step</div></div><div class="act" data-name="向后快走1步" onclick="runAct(this,'向后快走1步')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">向后快走1步</div><div class="en">Walk backward quickly one step</div></div><div class="act" data-name="向左平移1步" onclick="runAct(this,'向左平移1步')"><span class="play">▶️</span><div class="em">↔️</div><div class="nm">向左平移1步</div><div class="en">Step sideways to the left</div></div><div class="act" data-name="向左转动1步" onclick="runAct(this,'向左转动1步')"><span class="play">▶️</span><div class="em">↩️</div><div class="nm">向左转动1步</div><div class="en">Turn left one increment</div></div><div class="act" data-name="向右平移1步" onclick="runAct(this,'向右平移1步')"><span class="play">▶️</span><div class="em">↔️</div><div class="nm">向右平移1步</div><div class="en">Step sideways to the right</div></div><div class="act" data-name="向右转动1步" onclick="runAct(this,'向右转动1步')"><span class="play">▶️</span><div class="em">↩️</div><div class="nm">向右转动1步</div><div class="en">Turn right one increment</div></div></div><div class="cat-head"><span>🧍</span> 姿态 <span class="badge">25 个</span></div><div class="acts"><div class="act" data-name="下蹲" onclick="runAct(this,'下蹲')"><span class="play">▶️</span><div class="em">🦵</div><div class="nm">下蹲</div><div class="en">Squat down</div></div><div class="act" data-name="举右手" onclick="runAct(this,'举右手')"><span class="play">▶️</span><div class="em">✋</div><div class="nm">举右手</div><div class="en">Raise the right hand</div></div><div class="act" data-name="举左手" onclick="runAct(this,'举左手')"><span class="play">▶️</span><div class="em">✋</div><div class="nm">举左手</div><div class="en">Raise the left hand</div></div><div class="act" data-name="前伸双手" onclick="runAct(this,'前伸双手')"><span class="play">▶️</span><div class="em">🙆</div><div class="nm">前伸双手</div><div class="en">Reach both hands forward</div></div><div class="act" data-name="前拥抱" onclick="runAct(this,'前拥抱')"><span class="play">▶️</span><div class="em">🤗</div><div class="nm">前拥抱</div><div class="en">Make a forward hugging gesture</div></div><div class="act" data-name="前翻滚" onclick="runAct(this,'前翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">前翻滚</div><div class="en">Do a forward roll</div></div><div class="act" data-name="前蹲走" onclick="runAct(this,'前蹲走')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">前蹲走</div><div class="en">Walk forward in a half squat</div></div><div class="act" data-name="伸展手臂" onclick="runAct(this,'伸展手臂')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">伸展手臂</div><div class="en">Stretch the arms out</div></div><div class="act" data-name="压右腿" onclick="runAct(this,'压右腿')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">压右腿</div><div class="en">Stretch the right leg</div></div><div class="act" data-name="压左腿" onclick="runAct(this,'压左腿')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">压左腿</div><div class="en">Stretch the left leg</div></div><div class="act" data-name="双手上举" onclick="runAct(this,'双手上举')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">双手上举</div><div class="en">Raise both hands overhead</div></div><div class="act" data-name="双手前伸迈右脚" onclick="runAct(this,'双手前伸迈右脚')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">双手前伸迈右脚</div><div class="en">Reach both hands forward and step with the right foot</div></div><div class="act" data-name="双手前伸迈左脚" onclick="runAct(this,'双手前伸迈左脚')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">双手前伸迈左脚</div><div class="en">Reach both hands forward and step with the left foot</div></div><div class="act" data-name="双手机械运动" onclick="runAct(this,'双手机械运动')"><span class="play">▶️</span><div class="em">🤖</div><div class="nm">双手机械运动</div><div class="en">Move both arms like a robot</div></div><div class="act" data-name="双臂前伸弯腰" onclick="runAct(this,'双臂前伸弯腰')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">双臂前伸弯腰</div><div class="en">Reach both arms forward and bend at the waist</div></div><div class="act" data-name="拍手" onclick="runAct(this,'拍手')"><span class="play">▶️</span><div class="em">👏</div><div class="nm">拍手</div><div class="en">Clap</div></div><div class="act" data-name="拍脑袋" onclick="runAct(this,'拍脑袋')"><span class="play">▶️</span><div class="em">🤦</div><div class="nm">拍脑袋</div><div class="en">Pat your own head</div></div><div class="act" data-name="挠头" onclick="runAct(this,'挠头')"><span class="play">▶️</span><div class="em">🤔</div><div class="nm">挠头</div><div class="en">Scratch your head</div></div><div class="act" data-name="挥手" onclick="runAct(this,'挥手')"><span class="play">▶️</span><div class="em">👋</div><div class="nm">挥手</div><div class="en">Wave</div></div><div class="act" data-name="握手" onclick="runAct(this,'握手')"><span class="play">▶️</span><div class="em">🤝</div><div class="nm">握手</div><div class="en">Offer a handshake gesture</div></div><div class="act" data-name="摆臂" onclick="runAct(this,'摆臂')"><span class="play">▶️</span><div class="em">💃</div><div class="nm">摆臂</div><div class="en">Swing the arms</div></div><div class="act" data-name="坐下" onclick="runAct(this,'坐下')"><span class="play">▶️</span><div class="em">🪑</div><div class="nm">坐下</div><div class="en">Sit down</div></div><div class="act" data-name="左右晃" onclick="runAct(this,'左右晃')"><span class="play">▶️</span><div class="em">🫨</div><div class="nm">左右晃</div><div class="en">Sway left and right</div></div><div class="act" data-name="站立" onclick="runAct(this,'站立')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">站立</div><div class="en">Stand up</div></div><div class="act" data-name="鞠躬" onclick="runAct(this,'鞠躬')"><span class="play">▶️</span><div class="em">🙇</div><div class="nm">鞠躬</div><div class="en">Bow</div></div></div><div class="cat-head"><span>🚦</span> 交通手势 <span class="badge">13 个</span></div><div class="acts"><div class="act" data-name="停止信号" onclick="runAct(this,'停止信号')"><span class="play">▶️</span><div class="em">🛑</div><div class="nm">停止信号</div><div class="en">Make the stop traffic gesture</div></div><div class="act" data-name="减速慢行信号" onclick="runAct(this,'减速慢行信号')"><span class="play">▶️</span><div class="em">🐢</div><div class="nm">减速慢行信号</div><div class="en">Signal traffic to slow down</div></div><div class="act" data-name="示意车辆靠边停车信号" onclick="runAct(this,'示意车辆靠边停车信号')"><span class="play">▶️</span><div class="em">🚦</div><div class="nm">示意车辆靠边停车信号</div><div class="en">Signal a vehicle to pull over</div></div><div class="act" data-name="敬军礼" onclick="runAct(this,'敬军礼')"><span class="play">▶️</span><div class="em">🫡</div><div class="nm">敬军礼</div><div class="en">Give a military salute</div></div><div class="act" data-name="敬队礼" onclick="runAct(this,'敬队礼')"><span class="play">▶️</span><div class="em">🫡</div><div class="nm">敬队礼</div><div class="en">Give a team salute</div></div><div class="act" data-name="左转弯信号" onclick="runAct(this,'左转弯信号')"><span class="play">▶️</span><div class="em">↩️</div><div class="nm">左转弯信号</div><div class="en">Signal a left turn</div></div><div class="act" data-name="左转弯待转信号" onclick="runAct(this,'左转弯待转信号')"><span class="play">▶️</span><div class="em">↩️</div><div class="nm">左转弯待转信号</div><div class="en">Signal vehicles to wait for a left turn</div></div><div class="act" data-name="变道信号" onclick="runAct(this,'变道信号')"><span class="play">▶️</span><div class="em">🚦</div><div class="nm">变道信号</div><div class="en">Signal a lane change</div></div><div class="act" data-name="直行信号" onclick="runAct(this,'直行信号')"><span class="play">▶️</span><div class="em">🚦</div><div class="nm">直行信号</div><div class="en">Signal vehicles to go straight</div></div><div class="act" data-name="右转弯信号" onclick="runAct(this,'右转弯信号')"><span class="play">▶️</span><div class="em">↩️</div><div class="nm">右转弯信号</div><div class="en">Signal a right turn</div></div><div class="act" data-name="旗语LOVE" onclick="runAct(this,'旗语LOVE')"><span class="play">▶️</span><div class="em">💕</div><div class="nm">旗语LOVE</div><div class="en">Signal LOVE in semaphore</div></div><div class="act" data-name="旗语SOS" onclick="runAct(this,'旗语SOS')"><span class="play">▶️</span><div class="em">🆘</div><div class="nm">旗语SOS</div><div class="en">Signal SOS in semaphore</div></div><div class="act" data-name="旗语STOP" onclick="runAct(this,'旗语STOP')"><span class="play">▶️</span><div class="em">🛑</div><div class="nm">旗语STOP</div><div class="en">Signal STOP in semaphore</div></div></div><div class="cat-head"><span>✨</span> 炫酷动作 <span class="badge">30 个</span></div><div class="acts"><div class="act" data-name="前倒地舞蹈" onclick="runAct(this,'前倒地舞蹈')"><span class="play">▶️</span><div class="em">🕺</div><div class="nm">前倒地舞蹈</div><div class="en">Do the forward floor dance</div></div><div class="act" data-name="俯卧撑" onclick="runAct(this,'俯卧撑')"><span class="play">▶️</span><div class="em">💪</div><div class="nm">俯卧撑</div><div class="en">Do a push-up</div></div><div class="act" data-name="劈跨伸腿" onclick="runAct(this,'劈跨伸腿')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">劈跨伸腿</div><div class="en">Stretch a leg in a split</div></div><div class="act" data-name="右体侧运动" onclick="runAct(this,'右体侧运动')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">右体侧运动</div><div class="en">Do a side bend to the right</div></div><div class="act" data-name="右擦背" onclick="runAct(this,'右擦背')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">右擦背</div><div class="en">Reach behind your back on the right</div></div><div class="act" data-name="右翻滚" onclick="runAct(this,'右翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">右翻滚</div><div class="en">Roll to the right</div></div><div class="act" data-name="后仰欢呼" onclick="runAct(this,'后仰欢呼')"><span class="play">▶️</span><div class="em">🎊</div><div class="nm">后仰欢呼</div><div class="en">Lean back and cheer</div></div><div class="act" data-name="后倾展开手臂" onclick="runAct(this,'后倾展开手臂')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">后倾展开手臂</div><div class="en">Lean back with arms spread</div></div><div class="act" data-name="后翻滚" onclick="runAct(this,'后翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">后翻滚</div><div class="en">Do a backward roll</div></div><div class="act" data-name="大鹏展翅" onclick="runAct(this,'大鹏展翅')"><span class="play">▶️</span><div class="em">🦅</div><div class="nm">大鹏展翅</div><div class="en">Spread your arms like an eagle</div></div><div class="act" data-name="左体侧运动" onclick="runAct(this,'左体侧运动')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">左体侧运动</div><div class="en">Do a side bend to the left</div></div><div class="act" data-name="左右摇摆转手" onclick="runAct(this,'左右摇摆转手')"><span class="play">▶️</span><div class="em">🌀</div><div class="nm">左右摇摆转手</div><div class="en">Sway side to side and rotate your hands</div></div><div class="act" data-name="左右晃手" onclick="runAct(this,'左右晃手')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">左右晃手</div><div class="en">Wave both hands side to side</div></div><div class="act" data-name="左擦背" onclick="runAct(this,'左擦背')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">左擦背</div><div class="en">Reach behind your back on the left</div></div><div class="act" data-name="左翻滚" onclick="runAct(this,'左翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">左翻滚</div><div class="en">Roll to the left</div></div><div class="act" data-name="左蹲走" onclick="runAct(this,'左蹲走')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">左蹲走</div><div class="en">Duck-walk left</div></div><div class="act" data-name="庆祝" onclick="runAct(this,'庆祝')"><span class="play">▶️</span><div class="em">🎉</div><div class="nm">庆祝</div><div class="en">Celebrate</div></div><div class="act" data-name="慢摇手臂" onclick="runAct(this,'慢摇手臂')"><span class="play">▶️</span><div class="em">🐢</div><div class="nm">慢摇手臂</div><div class="en">Wave your arms slowly</div></div><div class="act" data-name="摇手臂" onclick="runAct(this,'摇手臂')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">摇手臂</div><div class="en">Wave your arms</div></div><div class="act" data-name="敲木鱼" onclick="runAct(this,'敲木鱼')"><span class="play">▶️</span><div class="em">🪵</div><div class="nm">敲木鱼</div><div class="en">Mime tapping a woodblock</div></div><div class="act" data-name="斜拥抱" onclick="runAct(this,'斜拥抱')"><span class="play">▶️</span><div class="em">🤗</div><div class="nm">斜拥抱</div><div class="en">Make a diagonal hugging gesture</div></div><div class="act" data-name="欢呼" onclick="runAct(this,'欢呼')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">欢呼</div><div class="en">Cheer</div></div><div class="act" data-name="献花" onclick="runAct(this,'献花')"><span class="play">▶️</span><div class="em">💐</div><div class="nm">献花</div><div class="en">Mime offering flowers</div></div><div class="act" data-name="瞭望" onclick="runAct(this,'瞭望')"><span class="play">▶️</span><div class="em">🔭</div><div class="nm">瞭望</div><div class="en">Look into the distance</div></div><div class="act" data-name="稍息立正" onclick="runAct(this,'稍息立正')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">稍息立正</div><div class="en">Go from at ease to attention</div></div><div class="act" data-name="背手鞠躬" onclick="runAct(this,'背手鞠躬')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">背手鞠躬</div><div class="en">Bow with hands behind your back</div></div><div class="act" data-name="蹲坐敲木鱼" onclick="runAct(this,'蹲坐敲木鱼')"><span class="play">▶️</span><div class="em">🧘</div><div class="nm">蹲坐敲木鱼</div><div class="en">Squat and mime tapping a woodblock</div></div><div class="act" data-name="蹲起摆手" onclick="runAct(this,'蹲起摆手')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">蹲起摆手</div><div class="en">Wave while rising from a squat</div></div><div class="act" data-name="金鸡独立" onclick="runAct(this,'金鸡独立')"><span class="play">▶️</span><div class="em">🦢</div><div class="nm">金鸡独立</div><div class="en">Stand on one leg</div></div><div class="act" data-name="飞吻" onclick="runAct(this,'飞吻')"><span class="play">▶️</span><div class="em">😘</div><div class="nm">飞吻</div><div class="en">Blow a kiss</div></div></div><div class="cat-head"><span>🥊</span> 拳击 <span class="badge">14 个</span></div><div class="acts"><div class="act" data-name="新双手前击" onclick="runAct(this,'新双手前击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">新双手前击</div><div class="en">Demonstrate a two-hand forward strike in the air</div></div><div class="act" data-name="右下铲" onclick="runAct(this,'右下铲')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">右下铲</div><div class="en">Demonstrate the right low sweep in the air</div></div><div class="act" data-name="右侧击" onclick="runAct(this,'右侧击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">右侧击</div><div class="en">Demonstrate a right side strike in the air</div></div><div class="act" data-name="右前击" onclick="runAct(this,'右前击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">右前击</div><div class="en">Demonstrate a right forward strike in the air</div></div><div class="act" data-name="右后击" onclick="runAct(this,'右后击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">右后击</div><div class="en">Demonstrate a right backward strike in the air</div></div><div class="act" data-name="右踢" onclick="runAct(this,'右踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">右踢</div><div class="en">Demonstrate a right kick in the air</div></div><div class="act" data-name="后仰右前踢" onclick="runAct(this,'后仰右前踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">后仰右前踢</div><div class="en">Demonstrate a leaning right front kick in the air</div></div><div class="act" data-name="后仰左前踢" onclick="runAct(this,'后仰左前踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">后仰左前踢</div><div class="en">Demonstrate a leaning left front kick in the air</div></div><div class="act" data-name="左下铲" onclick="runAct(this,'左下铲')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">左下铲</div><div class="en">Demonstrate the left low sweep in the air</div></div><div class="act" data-name="左侧击" onclick="runAct(this,'左侧击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">左侧击</div><div class="en">Demonstrate a left side strike in the air</div></div><div class="act" data-name="左前击" onclick="runAct(this,'左前击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">左前击</div><div class="en">Demonstrate a left forward strike in the air</div></div><div class="act" data-name="左后击" onclick="runAct(this,'左后击')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">左后击</div><div class="en">Demonstrate a left backward strike in the air</div></div><div class="act" data-name="左踢" onclick="runAct(this,'左踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">左踢</div><div class="en">Demonstrate a left kick in the air</div></div><div class="act" data-name="连续出拳" onclick="runAct(this,'连续出拳')"><span class="play">▶️</span><div class="em">🥊</div><div class="nm">连续出拳</div><div class="en">Demonstrate a series of punches in the air</div></div></div><div class="cat-head"><span>⚽</span> 足球 <span class="badge">6 个</span></div><div class="acts"><div class="act" data-name="劈叉守门" onclick="runAct(this,'劈叉守门')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">劈叉守门</div><div class="en">Do a split goalkeeper save</div></div><div class="act" data-name="右侧踢" onclick="runAct(this,'右侧踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">右侧踢</div><div class="en">Kick the ball to the right with a side kick</div></div><div class="act" data-name="右脚射门" onclick="runAct(this,'右脚射门')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">右脚射门</div><div class="en">Shoot the ball with the right foot</div></div><div class="act" data-name="左侧踢" onclick="runAct(this,'左侧踢')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">左侧踢</div><div class="en">Kick the ball to the left with a side kick</div></div><div class="act" data-name="左脚射门" onclick="runAct(this,'左脚射门')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">左脚射门</div><div class="en">Shoot the ball with the left foot</div></div><div class="act" data-name="拨球" onclick="runAct(this,'拨球')"><span class="play">▶️</span><div class="em">⚽</div><div class="nm">拨球</div><div class="en">Tap the ball sideways</div></div></div>
+    </section>
+  </div>
+
+  <div class="page" id="p-dance">
+    <section class="card">
+      <h2>💃 跳舞与可爱动作</h2>
+      <div class="cat-head"><span>🧍</span> 姿态</div><div class="acts"><div class="act" data-name="下蹲" onclick="runAct(this,'下蹲')"><span class="play">▶️</span><div class="em">🦵</div><div class="nm">下蹲</div><div class="en">Squat down</div></div><div class="act" data-name="举右手" onclick="runAct(this,'举右手')"><span class="play">▶️</span><div class="em">✋</div><div class="nm">举右手</div><div class="en">Raise the right hand</div></div><div class="act" data-name="举左手" onclick="runAct(this,'举左手')"><span class="play">▶️</span><div class="em">✋</div><div class="nm">举左手</div><div class="en">Raise the left hand</div></div><div class="act" data-name="前伸双手" onclick="runAct(this,'前伸双手')"><span class="play">▶️</span><div class="em">🙆</div><div class="nm">前伸双手</div><div class="en">Reach both hands forward</div></div><div class="act" data-name="前拥抱" onclick="runAct(this,'前拥抱')"><span class="play">▶️</span><div class="em">🤗</div><div class="nm">前拥抱</div><div class="en">Make a forward hugging gesture</div></div><div class="act" data-name="前翻滚" onclick="runAct(this,'前翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">前翻滚</div><div class="en">Do a forward roll</div></div><div class="act" data-name="前蹲走" onclick="runAct(this,'前蹲走')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">前蹲走</div><div class="en">Walk forward in a half squat</div></div><div class="act" data-name="伸展手臂" onclick="runAct(this,'伸展手臂')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">伸展手臂</div><div class="en">Stretch the arms out</div></div><div class="act" data-name="压右腿" onclick="runAct(this,'压右腿')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">压右腿</div><div class="en">Stretch the right leg</div></div><div class="act" data-name="压左腿" onclick="runAct(this,'压左腿')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">压左腿</div><div class="en">Stretch the left leg</div></div><div class="act" data-name="双手上举" onclick="runAct(this,'双手上举')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">双手上举</div><div class="en">Raise both hands overhead</div></div><div class="act" data-name="双手前伸迈右脚" onclick="runAct(this,'双手前伸迈右脚')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">双手前伸迈右脚</div><div class="en">Reach both hands forward and step with the right foot</div></div><div class="act" data-name="双手前伸迈左脚" onclick="runAct(this,'双手前伸迈左脚')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">双手前伸迈左脚</div><div class="en">Reach both hands forward and step with the left foot</div></div><div class="act" data-name="双手机械运动" onclick="runAct(this,'双手机械运动')"><span class="play">▶️</span><div class="em">🤖</div><div class="nm">双手机械运动</div><div class="en">Move both arms like a robot</div></div><div class="act" data-name="双臂前伸弯腰" onclick="runAct(this,'双臂前伸弯腰')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">双臂前伸弯腰</div><div class="en">Reach both arms forward and bend at the waist</div></div><div class="act" data-name="拍手" onclick="runAct(this,'拍手')"><span class="play">▶️</span><div class="em">👏</div><div class="nm">拍手</div><div class="en">Clap</div></div><div class="act" data-name="拍脑袋" onclick="runAct(this,'拍脑袋')"><span class="play">▶️</span><div class="em">🤦</div><div class="nm">拍脑袋</div><div class="en">Pat your own head</div></div><div class="act" data-name="挠头" onclick="runAct(this,'挠头')"><span class="play">▶️</span><div class="em">🤔</div><div class="nm">挠头</div><div class="en">Scratch your head</div></div><div class="act" data-name="挥手" onclick="runAct(this,'挥手')"><span class="play">▶️</span><div class="em">👋</div><div class="nm">挥手</div><div class="en">Wave</div></div><div class="act" data-name="握手" onclick="runAct(this,'握手')"><span class="play">▶️</span><div class="em">🤝</div><div class="nm">握手</div><div class="en">Offer a handshake gesture</div></div><div class="act" data-name="摆臂" onclick="runAct(this,'摆臂')"><span class="play">▶️</span><div class="em">💃</div><div class="nm">摆臂</div><div class="en">Swing the arms</div></div><div class="act" data-name="坐下" onclick="runAct(this,'坐下')"><span class="play">▶️</span><div class="em">🪑</div><div class="nm">坐下</div><div class="en">Sit down</div></div><div class="act" data-name="左右晃" onclick="runAct(this,'左右晃')"><span class="play">▶️</span><div class="em">🫨</div><div class="nm">左右晃</div><div class="en">Sway left and right</div></div><div class="act" data-name="站立" onclick="runAct(this,'站立')"><span class="play">▶️</span><div class="em">🧍</div><div class="nm">站立</div><div class="en">Stand up</div></div><div class="act" data-name="鞠躬" onclick="runAct(this,'鞠躬')"><span class="play">▶️</span><div class="em">🙇</div><div class="nm">鞠躬</div><div class="en">Bow</div></div></div><div class="cat-head"><span>✨</span> 炫酷动作</div><div class="acts"><div class="act" data-name="前倒地舞蹈" onclick="runAct(this,'前倒地舞蹈')"><span class="play">▶️</span><div class="em">🕺</div><div class="nm">前倒地舞蹈</div><div class="en">Do the forward floor dance</div></div><div class="act" data-name="俯卧撑" onclick="runAct(this,'俯卧撑')"><span class="play">▶️</span><div class="em">💪</div><div class="nm">俯卧撑</div><div class="en">Do a push-up</div></div><div class="act" data-name="劈跨伸腿" onclick="runAct(this,'劈跨伸腿')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">劈跨伸腿</div><div class="en">Stretch a leg in a split</div></div><div class="act" data-name="右体侧运动" onclick="runAct(this,'右体侧运动')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">右体侧运动</div><div class="en">Do a side bend to the right</div></div><div class="act" data-name="右擦背" onclick="runAct(this,'右擦背')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">右擦背</div><div class="en">Reach behind your back on the right</div></div><div class="act" data-name="右翻滚" onclick="runAct(this,'右翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">右翻滚</div><div class="en">Roll to the right</div></div><div class="act" data-name="后仰欢呼" onclick="runAct(this,'后仰欢呼')"><span class="play">▶️</span><div class="em">🎊</div><div class="nm">后仰欢呼</div><div class="en">Lean back and cheer</div></div><div class="act" data-name="后倾展开手臂" onclick="runAct(this,'后倾展开手臂')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">后倾展开手臂</div><div class="en">Lean back with arms spread</div></div><div class="act" data-name="后翻滚" onclick="runAct(this,'后翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">后翻滚</div><div class="en">Do a backward roll</div></div><div class="act" data-name="大鹏展翅" onclick="runAct(this,'大鹏展翅')"><span class="play">▶️</span><div class="em">🦅</div><div class="nm">大鹏展翅</div><div class="en">Spread your arms like an eagle</div></div><div class="act" data-name="左体侧运动" onclick="runAct(this,'左体侧运动')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">左体侧运动</div><div class="en">Do a side bend to the left</div></div><div class="act" data-name="左右摇摆转手" onclick="runAct(this,'左右摇摆转手')"><span class="play">▶️</span><div class="em">🌀</div><div class="nm">左右摇摆转手</div><div class="en">Sway side to side and rotate your hands</div></div><div class="act" data-name="左右晃手" onclick="runAct(this,'左右晃手')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">左右晃手</div><div class="en">Wave both hands side to side</div></div><div class="act" data-name="左擦背" onclick="runAct(this,'左擦背')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">左擦背</div><div class="en">Reach behind your back on the left</div></div><div class="act" data-name="左翻滚" onclick="runAct(this,'左翻滚')"><span class="play">▶️</span><div class="em">🤸</div><div class="nm">左翻滚</div><div class="en">Roll to the left</div></div><div class="act" data-name="左蹲走" onclick="runAct(this,'左蹲走')"><span class="play">▶️</span><div class="em">🚶</div><div class="nm">左蹲走</div><div class="en">Duck-walk left</div></div><div class="act" data-name="庆祝" onclick="runAct(this,'庆祝')"><span class="play">▶️</span><div class="em">🎉</div><div class="nm">庆祝</div><div class="en">Celebrate</div></div><div class="act" data-name="慢摇手臂" onclick="runAct(this,'慢摇手臂')"><span class="play">▶️</span><div class="em">🐢</div><div class="nm">慢摇手臂</div><div class="en">Wave your arms slowly</div></div><div class="act" data-name="摇手臂" onclick="runAct(this,'摇手臂')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">摇手臂</div><div class="en">Wave your arms</div></div><div class="act" data-name="敲木鱼" onclick="runAct(this,'敲木鱼')"><span class="play">▶️</span><div class="em">🪵</div><div class="nm">敲木鱼</div><div class="en">Mime tapping a woodblock</div></div><div class="act" data-name="斜拥抱" onclick="runAct(this,'斜拥抱')"><span class="play">▶️</span><div class="em">🤗</div><div class="nm">斜拥抱</div><div class="en">Make a diagonal hugging gesture</div></div><div class="act" data-name="欢呼" onclick="runAct(this,'欢呼')"><span class="play">▶️</span><div class="em">🙌</div><div class="nm">欢呼</div><div class="en">Cheer</div></div><div class="act" data-name="献花" onclick="runAct(this,'献花')"><span class="play">▶️</span><div class="em">💐</div><div class="nm">献花</div><div class="en">Mime offering flowers</div></div><div class="act" data-name="瞭望" onclick="runAct(this,'瞭望')"><span class="play">▶️</span><div class="em">🔭</div><div class="nm">瞭望</div><div class="en">Look into the distance</div></div><div class="act" data-name="稍息立正" onclick="runAct(this,'稍息立正')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">稍息立正</div><div class="en">Go from at ease to attention</div></div><div class="act" data-name="背手鞠躬" onclick="runAct(this,'背手鞠躬')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">背手鞠躬</div><div class="en">Bow with hands behind your back</div></div><div class="act" data-name="蹲坐敲木鱼" onclick="runAct(this,'蹲坐敲木鱼')"><span class="play">▶️</span><div class="em">🧘</div><div class="nm">蹲坐敲木鱼</div><div class="en">Squat and mime tapping a woodblock</div></div><div class="act" data-name="蹲起摆手" onclick="runAct(this,'蹲起摆手')"><span class="play">▶️</span><div class="em">✨</div><div class="nm">蹲起摆手</div><div class="en">Wave while rising from a squat</div></div><div class="act" data-name="金鸡独立" onclick="runAct(this,'金鸡独立')"><span class="play">▶️</span><div class="em">🦢</div><div class="nm">金鸡独立</div><div class="en">Stand on one leg</div></div><div class="act" data-name="飞吻" onclick="runAct(this,'飞吻')"><span class="play">▶️</span><div class="em">😘</div><div class="nm">飞吻</div><div class="en">Blow a kiss</div></div></div>
+      <div class="inputrow" style="max-width:460px">
+        <input type="text" id="danceGap" value="3" placeholder="间隔秒数">
+        <button class="primary" onclick="playDance()">🎵 连舞一段</button>
+        <button onclick="stopDance()">⏹ 停止</button>
+      </div>
+      <div class="note">连舞会依次触发：挥手 → 拍手 → 左右晃 → 摇手臂 → 飞吻 → 庆祝 → 鞠躬</div>
+    </section>
+  </div>
+
+  <div class="page" id="p-home">
+    <section class="card">
+      <h2>🔗 接入机器人</h2>
+      <div class="inputrow">
+        <input type="text" id="apiBase" placeholder="例：https://xxx.trycloudflare.com 或 http://192.168.1.130:9000">
+        <button class="primary" onclick="saveApi()">保存并连接</button>
+        <button onclick="clearApi()">断开</button>
+      </div>
+      <div class="note blue">
+        填入机器人控制台地址后，本页会读取实时状态并下发动作。留空则保持静态浏览。
+        地址只保存在你自己的浏览器里。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔐 安全门</h2>
+      <div class="gate">
+        <span class="pill off" id="pConn">未连接</span>
+        <span class="pill dry" id="pDry">🧪 预演</span>
+        <span class="pill lock" id="pLock">🔒 锁定</span>
+        <button class="primary sm" onclick="arm(300)">🔓 解锁 5 分钟</button>
+        <button class="sm" onclick="setDry(false)">⚡ 真机</button>
+        <button class="sm" onclick="setDry(true)">🧪 预演</button>
+        <button class="sm" onclick="disarm()">🔒 上锁</button>
+      </div>
+      <div class="note red">默认锁定 + 预演。未接入机器人时，点击动作只提示，不产生任何实际指令。</div>
+    </section>
+
+    <section class="card">
+      <h2>📊 机器人状态</h2>
+      <div class="stat">
+        <div class="st"><div class="k">连接</div><div class="v" id="sConn">--</div></div>
+        <div class="st"><div class="k">温度</div><div class="v" id="sTemp">--</div></div>
+        <div class="st"><div class="k">内存</div><div class="v" id="sMem">--</div></div>
+        <div class="st"><div class="k">欠压</div><div class="v" id="sUv">--</div></div>
+        <div class="st"><div class="k">ROS</div><div class="v" id="sRos">--</div></div>
+        <div class="st"><div class="k">已执行</div><div class="v" id="sAct">--</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>💬 和小暖聊天</h2>
+      <div class="chat" id="chat"><div class="msg sys">接入机器人后即可对话 🌸</div></div>
+      <div class="inputrow">
+        <input type="text" id="chatInput" placeholder="说点什么…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="primary" onclick="sendChat()">发送</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>👀 视觉</h2>
+      <img id="cam" style="width:100%;max-width:560px;border-radius:16px;background:#2b3140;aspect-ratio:4/3;object-fit:contain" alt="摄像头">
+      <div class="inputrow">
+        <button class="sm" onclick="snap('head')">头部</button>
+        <button class="sm" onclick="snap('chest')">胸口</button>
+        <button class="sm" onclick="snap(window._cam||'head')">刷新</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="p-about">
+    <section class="card">
+      <h2>ℹ️ 关于这个站点</h2>
+      <div class="note blue">
+        这是<b>纯静态站点</b>，不依赖机器人常在线，因此可以长期访问。
+        机器人在线时可在「🏠 控制台」填入地址接入实时功能。
+      </div>
+      <div class="note">
+        <b>动作来源</b>：官方 LM 模块 leju_lxllm_ws.py 的 MOTIONS 字典，共 98 个，
+        覆盖移动 / 姿态 / 交通手势 / 炫酷 / 拳击 / 足球六大类。
+      </div>
+      <div class="note red">
+        <b>重要边界</b>：本页不是医疗器械，不做抑郁诊断。
+        危机情况请拨打心理援助热线 400-161-9995。
+      </div>
+      <div class="note">
+        <b>已知限制</b>：动作是否真正执行无法从接口确认；音乐播放需 STM32 MP3 模块支持；
+        电池 SOC/SOH 在 CM4 侧不可读。
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let API=localStorage.getItem('leju_api')||'';
+let connected=false, dryRun=true, locked=true, danceTimer=null;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');
+clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');$('p-'+b.dataset.p).classList.add('on');
+});
+
+async function call(path,opt){
+  if(!API) return {ok:false,offline:true};
+  try{
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),6000);
+    const r=await fetch(API.replace(/\/$/,'')+path,Object.assign({},opt||{},{signal:ctl.signal}));
+    clearTimeout(timer);
+    return await r.json();
+  }catch(e){ return {ok:false,offline:true,error:String(e)} }
+}
+
+async function checkConn(){
+  const d=await call('/api/status');
+  connected=!!d.ok;
+  const p=$('pConn');
+  p.textContent=connected?'✅ 已连接':'未连接';
+  p.className='pill '+(connected?'dry':'off');
+  if(connected){
+    $('sConn').textContent='在线';
+    $('sTemp').textContent=(d.system&&d.system.temp_c!=null)?d.system.temp_c+'°C':'--';
+    $('sMem').textContent=(d.system&&d.system.mem_used_pct!=null)?d.system.mem_used_pct+'%':'--';
+    $('sUv').textContent=d.power?(d.power.undervoltage_now?'⚠ 欠压':'正常'):'--';
+    $('sRos').textContent=d.ros?(d.ros.online?'在线':'离线'):'--';
+    $('sAct').textContent=(d.gate&&d.gate.action_count!=null)?d.gate.action_count:'--';
+    locked=!!(d.gate&&d.gate.locked);
+    dryRun=!!(d.gate&&d.gate.dry_run);
+    $('pLock').textContent=locked?'🔒 锁定':'🔓 已解锁';
+    $('pLock').className='pill '+(locked?'lock':'dry');
+    $('pDry').textContent=dryRun?'🧪 预演':'⚡ 真机';
+  }else{
+    $('sConn').textContent=API?'离线':'未配置';
+    ['sTemp','sMem','sUv','sRos','sAct'].forEach(k=>$(k).textContent='--');
+  }
+  $('clock').textContent=new Date().toLocaleTimeString('zh-CN');
+}
+
+function saveApi(){
+  const v=$('apiBase').value.trim();
+  API=v; localStorage.setItem('leju_api',v);
+  toast(v?'已保存，正在连接…':'已清空');
+  checkConn();
+}
+function clearApi(){$('apiBase').value='';API='';localStorage.removeItem('leju_api');toast('已断开');checkConn()}
+
+async function arm(s){
+  const d=await call('/api/arm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seconds:s})});
+  toast(d.ok?('🔓 已解锁 '+s+' 秒'):(d.offline?'未接入机器人':d.rejected));checkConn();
+}
+async function disarm(){
+  const d=await call('/api/disarm',{method:'POST'});
+  toast(d.ok?'🔒 已上锁':(d.offline?'未接入机器人':'操作失败'));checkConn();
+}
+async function setDry(v){
+  const d=await call('/api/dryrun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:v})});
+  toast(d.ok?(v?'🧪 预演模式':'⚡ 真机模式'):(d.offline?'未接入机器人':d.rejected));checkConn();
+}
+
+async function runAct(el,name){
+  if(!connected){ toast('未接入机器人：'+name+'（静态浏览）'); return; }
+  if(!dryRun && !confirm('⚡ 真机模式！确认执行「'+name+'」？')) return;
+  const d=await call('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:name,wait_time:20,confirm:true})});
+  if(d.ok){
+    toast(d.dry_run?('🧪 预演：'+name):('▶️ 已下发：'+name));
+    if(el){el.style.background='#e3f6ed';setTimeout(()=>el.style.background='',1000)}
+  }else{ toast('❌ '+(d.rejected||d.error||'失败')); }
+  checkConn();
+}
+
+const DANCE=['挥手','拍手','左右晃','摇手臂','飞吻','庆祝','鞠躬'];
+async function playDance(){
+  if(!connected){toast('未接入机器人，无法连舞');return}
+  const gap=Math.max(1,parseInt($('danceGap').value)||3)*1000;
+  for(const n of DANCE){
+    const el=document.querySelector('.act[data-name="'+n+'"]');
+    await runAct(el,n);
+    await new Promise(r=>danceTimer=setTimeout(r,gap));
+  }
+  toast('🎉 连舞完成');
+}
+function stopDance(){if(danceTimer)clearTimeout(danceTimer);danceTimer=null;toast('⏹ 已停止')}
+
+async function sendChat(){
+  const q=$('chatInput').value.trim();if(!q)return;
+  $('chatInput').value='';
+  const box=$('chat');
+  const u=document.createElement('div');u.className='msg user';u.textContent=q;box.appendChild(u);
+  const m=document.createElement('div');m.className='msg ai';m.textContent='…';box.appendChild(m);
+  box.scrollTop=box.scrollHeight;
+  if(!connected){m.textContent='未接入机器人，无法对话。请在「控制台」页填入机器人地址。';return}
+  const d=await call('/api/companion/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message:q})});
+  m.textContent=d.ok?d.response:('连接失败：'+(d.error||''));
+  if(d.ok&&d.crisis_detected){
+    const s=document.createElement('div');s.className='msg sys';
+    s.textContent='如果需要帮助，请联系 '+d.hotline;box.appendChild(s);
+  }
+  box.scrollTop=box.scrollHeight;
+}
+
+async function snap(cam){
+  window._cam=cam;
+  const img=$('cam');
+  if(!API){img.alt='未接入机器人';img.removeAttribute('src');return}
+  img.src=API.replace(/\/$/,'')+'/api/camera/snap?cam='+cam+'&t='+Date.now();
+}
+
+$('apiBase').value=API;
+checkConn();setInterval(checkConn,8000);
+</script>
+</body>
+</html>
