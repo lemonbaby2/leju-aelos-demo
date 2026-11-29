@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<title>小暖遥控器 · 乐聚 Aelos</title>
+<style>
+:root{
+  --bg:#08090b; --bg2:#12141a; --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.13); --ink:#eef1f5; --sub:#8b929e;
+  --green:#39d98a; --red:#f0453f; --amber:#f5c451; --cyan:#4cc9f0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  background:radial-gradient(120% 90% at 50% 0%,#1a1d24 0%,var(--bg2) 45%,var(--bg) 100%);
+  color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  user-select:none;touch-action:none;
+}
+/* 地面光晕 */
+body::before{
+  content:"";position:fixed;left:50%;bottom:-10%;width:120vw;height:60vh;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(76,201,240,.10) 0%,transparent 62%);
+  pointer-events:none;
+}
+/* 网格地面 */
+.grid-floor{
+  position:fixed;left:50%;bottom:0;width:150vw;height:46vh;transform:translateX(-50%);
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  pointer-events:none;
+}
+
+/* ===== 顶栏 ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;
+  gap:14px;padding:0 22px;z-index:30;
+  background:linear-gradient(to bottom,rgba(8,9,11,.92),rgba(8,9,11,.55) 65%,transparent);
+}
+.tb-left,.tb-mid,.tb-right{display:flex;align-items:center;gap:10px}
+.tb-mid{flex:1;justify-content:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:var(--glass);color:var(--ink);display:flex;align-items:center;justify-content:center;
+  font-size:17px;cursor:pointer;transition:.15s;backdrop-filter:blur(10px)}
+.icon-btn:hover{background:var(--glass2);border-color:rgba(255,255,255,.28)}
+.chip{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:11px;
+  border:1px solid var(--line);background:var(--glass);font-size:13.5px;font-weight:600;
+  backdrop-filter:blur(10px);white-space:nowrap;transition:.15s;cursor:pointer}
+.chip:hover{background:var(--glass2)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sub)}
+.chip.on .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.chip.estop{border-color:rgba(240,69,63,.5);background:rgba(240,69,63,.10);color:#ff8b86}
+.chip.estop .dot{background:var(--red);box-shadow:0 0 9px var(--red)}
+.chip.evt{border-color:rgba(76,201,240,.35);background:rgba(76,201,240,.08)}
+.clock{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;letter-spacing:.4px;
+  padding-left:8px;border-left:1px solid var(--line);margin-left:4px}
+
+/* ===== 左侧竖向电量 ===== */
+.vbat{position:fixed;left:26px;top:96px;width:46px;z-index:20;text-align:center}
+.vbat .shell{width:46px;height:150px;border-radius:23px;border:2px solid rgba(255,255,255,.22);
+  background:rgba(0,0,0,.35);padding:5px;position:relative;overflow:hidden}
+.vbat .fill{position:absolute;left:5px;right:5px;bottom:5px;height:0%;border-radius:18px;
+  background:linear-gradient(to top,#2fbf74,#7ff0b0);transition:height .5s ease;box-shadow:0 0 18px rgba(57,217,138,.45)}
+.vbat .num{margin-top:10px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.vbat.low .fill{background:linear-gradient(to top,#d94a3d,#ff8a7a);box-shadow:0 0 18px rgba(240,69,63,.5)}
+
+/* ===== 中央机体 ===== */
+.stage{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);z-index:10;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bot{width:min(30vw,300px);height:auto;filter:drop-shadow(0 18px 42px rgba(0,0,0,.75))
+  drop-shadow(0 0 26px rgba(76,201,240,.16))}
+.bot .body-fill{fill:url(#metal)}
+.bot .accent{fill:#e8890c}
+.bot .glow{fill:#4cc9f0}
+.halo{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:150%;height:34%;
+  background:radial-gradient(ellipse at center,rgba(76,201,240,.22) 0%,transparent 70%);
+  filter:blur(18px);pointer-events:none}
+
+/* ===== 摇杆 ===== */
+.stick-wrap{position:fixed;z-index:25;touch-action:none}
+.stick-wrap.left{left:6vw;bottom:9vh}
+.stick-wrap.right{right:11vw;bottom:24vh}
+.stick{position:relative;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.075),rgba(255,255,255,.015) 62%,rgba(0,0,0,.35));
+  box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 10px 34px rgba(0,0,0,.5);
+  backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.stick.big{width:min(27vw,210px);height:min(27vw,210px)}
+.stick.small{width:min(18vw,140px);height:min(18vw,140px)}
+.stick .cross{position:absolute;inset:0;border-radius:50%;opacity:.35;
+  background:
+   linear-gradient(to right,transparent 49.6%,rgba(255,255,255,.28) 49.6%,rgba(255,255,255,.28) 50.4%,transparent 50.4%) center/100% 62% no-repeat,
+   linear-gradient(to bottom,transparent 49.6%,rgba(255,255,255,.28) 49.6%,rgba(255,255,255,.28) 50.4%,transparent 50.4%) 62% 100%/62% 100% no-repeat}
+.stick .ring{position:absolute;border-radius:50%;border:1px dashed rgba(255,255,255,.13)}
+.stick.big .ring{inset:18%}
+.stick.small .ring{inset:22%}
+.knob{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 32%,#4a5261,#20242c 65%,#12151a);
+  border:1px solid rgba(255,255,255,.26);box-shadow:0 6px 18px rgba(0,0,0,.62),inset 0 1px 2px rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;transition:transform .08s linear}
+.stick.big .knob{width:44%;height:44%}
+.stick.small .knob{width:48%;height:48%}
+.knob::after{content:"";width:26%;height:26%;border-radius:50%;border:2px solid rgba(255,255,255,.42)}
+.stick.active .knob{box-shadow:0 6px 18px rgba(0,0,0,.62),inset 0 1px 2px rgba(255,255,255,.22),0 0 22px rgba(76,201,240,.55);
+  border-color:rgba(76,201,240,.65)}
+.stick-label{position:absolute;left:50%;transform:translateX(-50%);bottom:-26px;font-size:11.5px;
+  color:var(--sub);letter-spacing:1px;white-space:nowrap}
+
+/* ===== 右侧功能键 ===== */
+.act-col{position:fixed;right:3.2vw;top:50%;transform:translateY(-50%);z-index:25;
+  display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.act-row{display:flex;gap:16px;align-items:center}
+.fbtn{width:82px;height:82px;border-radius:50%;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.10),rgba(255,255,255,.02) 70%);
+  color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;cursor:pointer;transition:.15s;backdrop-filter:blur(10px);font-size:10.5px;font-weight:600;
+  box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.fbtn:hover{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.18),rgba(255,255,255,.04) 70%);
+  border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.fbtn:active{transform:scale(.94)}
+.fbtn .fi{font-size:23px;line-height:1}
+.fbtn.hot{border-color:rgba(245,196,81,.55);background:rgba(245,196,81,.12);color:var(--amber)}
+.fbtn.danger{border-color:rgba(240,69,63,.55);background:rgba(240,69,63,.12);color:#ff8b86}
+.fbtn.sq{border-radius:16px}
+.grid-btn{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);
+  background:var(--glass);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:3px;padding:11px;cursor:pointer;backdrop-filter:blur(10px)}
+.grid-btn i{background:rgba(255,255,255,.62);border-radius:2px}
+
+/* ===== 底部 ===== */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:28;padding:0 3vw 18px;
+  display:flex;align-items:flex-end;justify-content:center;gap:26px;pointer-events:none}
+.bottombar > *{pointer-events:auto}
+.mode-wrap{display:flex;gap:12px;position:fixed;left:24vw;bottom:11vh}
+.mbtn{width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.16);
+  background:rgba(0,0,0,.42);color:var(--sub);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;font-size:10.5px;font-weight:700;cursor:pointer;transition:.16s;
+  backdrop-filter:blur(10px)}
+.mbtn .mi{font-size:22px}
+.mbtn.on{border-color:var(--amber);color:var(--amber);background:rgba(245,196,81,.14);
+  box-shadow:0 0 24px rgba(245,196,81,.32)}
+.batbar{width:min(38vw,420px);margin:0 auto}
+.batbar .head{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.batbar .head b{color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums}
+.batbar .track{height:7px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden}
+.batbar .bar{height:100%;width:0%;border-radius:6px;background:linear-gradient(90deg,#2fbf74,#7ff0b0);
+  transition:width .5s ease;box-shadow:0 0 14px rgba(57,217,138,.5)}
+
+/* ===== 提示 / 状态 ===== */
+.toast{position:fixed;left:50%;bottom:26vh;transform:translate(-50%,14px);z-index:60;
+  padding:11px 22px;border-radius:26px;background:rgba(20,24,30,.94);border:1px solid var(--line);
+  font-size:13.5px;font-weight:600;opacity:0;transition:.22s;pointer-events:none;
+  backdrop-filter:blur(12px);max-width:86vw;text-align:center;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.conn{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:29;
+  font-size:12px;color:var(--sub);padding:6px 14px;border-radius:20px;
+  border:1px solid var(--line);background:rgba(0,0,0,.42);backdrop-filter:blur(8px)}
+.conn.ok{color:var(--green);border-color:rgba(57,217,138,.4)}
+.conn.bad{color:#ff8b86;border-color:rgba(240,69,63,.4)}
+
+/* ===== 面板（设置/姿态列表） ===== */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(6,7,9,.72);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:24px}
+.sheet.show{display:flex}
+.sheet-card{width:min(760px,94vw);max-height:80vh;overflow-y:auto;border-radius:20px;
+  background:linear-gradient(160deg,#1a1e25,#111419);border:1px solid var(--line);
+  padding:24px 26px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.sheet-card h3{margin:0 0 6px;font-size:17px}
+.sheet-card .hint{font-size:12.5px;color:var(--sub);margin-bottom:16px;line-height:1.7}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+.sheet-grid button{padding:13px 8px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.045);color:var(--ink);font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.15s}
+.sheet-grid button:hover{background:rgba(76,201,240,.14);border-color:rgba(76,201,240,.5)}
+.close-x{float:right;cursor:pointer;color:var(--sub);font-size:20px;line-height:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px}
+.row:last-child{border-bottom:none}
+.row .k{color:var(--sub)}
+.sw{width:50px;height:28px;border-radius:16px;background:rgba(255,255,255,.13);position:relative;
+  cursor:pointer;transition:.18s;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;transition:.18s}
+.sw.on{background:rgba(57,217,138,.75)}
+.sw.on::after{left:25px}
+.txtin{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;color:var(--ink);font:inherit;font-size:13px;width:280px;max-width:52vw}
+.txtin:focus{outline:none;border-color:rgba(76,201,240,.6)}
+
+@media (max-width:900px){
+  .stick-wrap.left{left:3vw;bottom:7vh}
+  .stick-wrap.right{right:4vw;bottom:20vh}
+  .act-col{right:1.5vw;gap:10px}
+  .fbtn{width:66px;height:66px;font-size:9.5px}
+  .fbtn .fi{font-size:19px}
+  .mode-wrap{left:6vw;bottom:8vh}
+  .mbtn{width:56px;height:56px}
+  .bot{width:38vw}
+  .chip{padding:7px 11px;font-size:12px}
+  .clock{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="grid-floor"></div>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="icon-btn" onclick="toast('返回上一级')" title="返回">↩</div>
+    <div class="chip" id="cZero" onclick="toggleZero()"><span class="dot"></span>零力矩</div>
+    <div class="chip" id="cDamp" onclick="toggleDamp()"><span class="dot"></span>阻尼</div>
+  </div>
+  <div class="tb-mid">
+    <div class="chip estop" onclick="doEstop()"><span class="dot"></span>急停</div>
+    <div class="chip evt on" onclick="toast('我的演出：录制动作序列')"><span class="dot"></span>我的演出</div>
+    <div class="chip evt" onclick="toast('灵创演出：AI 编排（待接入）')"><span class="dot"></span>灵创演出</div>
+  </div>
+  <div class="tb-right">
+    <span class="clock" id="clock">--:--:--</span>
+    <div class="icon-btn" onclick="openSheet('settings')" title="设置">⚙</div>
+  </div>
+</div>
+
+<div class="conn" id="conn">检测连接中…</div>
+
+<!-- 竖向电量 -->
+<div class="vbat" id="vbat">
+  <div class="shell"><div class="fill" id="vbatFill"></div></div>
+  <div class="num" id="vbatNum">--</div>
+</div>
+
+<!-- 中央机体 -->
+<div class="stage">
+  <div class="halo"></div>
+  <svg class="bot" viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#eef2f7"/><stop offset="45%" stop-color="#b9c2ce"/>
+        <stop offset="72%" stop-color="#7c8798"/><stop offset="100%" stop-color="#aab4c2"/>
+      </linearGradient>
+      <linearGradient id="limb" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d7dde6"/><stop offset="100%" stop-color="#8b95a5"/>
+      </linearGradient>
+    </defs>
+    <!-- 头 -->
+    <rect x="76" y="14" width="48" height="40" rx="14" class="body-fill"/>
+    <rect x="83" y="26" width="34" height="14" rx="6" fill="#12151a"/>
+    <circle cx="92" cy="33" r="3" class="glow"/><circle cx="108" cy="33" r="3" class="glow"/>
+    <rect x="94" y="54" width="12" height="8" fill="#5b6573"/>
+    <!-- 躯干 -->
+    <rect x="64" y="62" width="72" height="96" rx="16" class="body-fill"/>
+    <rect x="86" y="82" width="28" height="30" rx="8" fill="#12151a"/>
+    <circle cx="100" cy="97" r="6" class="glow" opacity=".9"/>
+    <rect x="72" y="120" width="56" height="6" rx="3" fill="#8e99a8" opacity=".6"/>
+    <!-- 肩 -->
+    <rect x="48" y="66" width="18" height="20" rx="7" fill="url(#limb)"/>
+    <rect x="134" y="66" width="18" height="20" rx="7" fill="url(#limb)"/>
+    <!-- 手臂 -->
+    <rect x="48" y="84" width="16" height="60" rx="8" fill="url(#limb)"/>
+    <rect x="136" y="84" width="16" height="60" rx="8" fill="url(#limb)"/>
+    <rect x="50" y="142" width="12" height="46" rx="6" fill="#9aa5b4"/>
+    <rect x="138" y="142" width="12" height="46" rx="6" fill="#9aa5b4"/>
+    <circle cx="56" cy="192" r="7" class="accent"/>
+    <circle cx="144" cy="192" r="7" class="accent"/>
+    <!-- 腰 -->
+    <rect x="86" y="158" width="28" height="14" fill="#59636f"/>
+    <!-- 腿 -->
+    <rect x="76" y="174" width="18" height="72" rx="8" fill="url(#limb)"/>
+    <rect x="106" y="174" width="18" height="72" rx="8" fill="url(#limb)"/>
+    <rect x="78" y="246" width="14" height="66" rx="7" fill="#9aa5b4"/>
+    <rect x="108" y="246" width="14" height="66" rx="7" fill="#9aa5b4"/>
+    <rect x="72" y="312" width="26" height="12" rx="5" fill="#3c444f"/>
+    <rect x="102" y="312" width="26" height="12" rx="5" fill="#3c444f"/>
+  </svg>
+</div>
+
+<!-- 左摇杆：移动 -->
+<div class="stick-wrap left">
+  <div class="stick big" id="stickL">
+    <div class="cross"></div><div class="ring"></div>
+    <div class="knob" id="knobL"></div>
+  </div>
+  <div class="stick-label">移动 · 前后左右</div>
+</div>
+
+<!-- 右摇杆：转向 -->
+<div class="stick-wrap right">
+  <div class="stick small" id="stickR">
+    <div class="cross"></div><div class="ring"></div>
+    <div class="knob" id="knobR"></div>
+  </div>
+  <div class="stick-label">转向</div>
+</div>
+
+<!-- 右侧功能键 -->
+<div class="act-col">
+  <div class="act-row">
+    <div class="grid-btn" onclick="openSheet('all')" title="全部动作"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="act-row">
+    <div class="fbtn" onclick="openSheet('pose')"><span class="fi">🧍</span>姿态</div>
+    <div class="fbtn" onclick="quick('挥右手')"><span class="fi">🙆</span>头部转</div>
+  </div>
+  <div class="act-row">
+    <div class="fbtn" onclick="quick('左右晃')"><span class="fi">🔄</span>腰部转</div>
+    <div class="fbtn" onclick="openSheet('fun')"><span class="fi">🤸</span>快捷动</div>
+  </div>
+  <div class="act-row">
+    <div class="fbtn sq" id="speedBtn" onclick="toggleSpeed()"><span class="fi">⬇</span>低速</div>
+  </div>
+</div>
+
+<!-- 底部模式 + 电量 -->
+<div class="mode-wrap">
+  <div class="mbtn on" id="mWalk" onclick="setMode('walk')"><span class="mi">🚶</span>走跑</div>
+  <div class="mbtn" id="mRough" onclick="setMode('rough')"><span class="mi">🥾</span>越野</div>
+</div>
+
+<div class="bottombar">
+  <div class="batbar">
+    <div class="head"><span>⚡</span>电量 <b id="batPct">--%</b>
+      <span style="margin-left:auto;font-size:11px" id="batSrc"></span></div>
+    <div class="track"><div class="bar" id="batBar"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 面板 -->
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet-card" id="sheetCard"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let API = localStorage.getItem('leju_api') || '';
+let connected = false, dryRun = true, locked = true;
+let speed = 'slow';          // slow / fast
+let mode  = 'walk';          // walk / rough
+let zeroOn = false, dampOn = false;
+let busy = false;
+
+function toast(t, ms = 1800) {
+  const e = $('toast'); e.textContent = t; e.classList.add('show');
+  clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), ms);
+}
+
+/* ---------- 后端调用（优雅降级） ---------- */
+async function call(path, opt = {}) {
+  if (!API) return { ok: false, offline: true };
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(API.replace(/\/$/, '') + path,
+      Object.assign({}, opt, { signal: ctl.signal }));
+    clearTimeout(timer);
+    return await r.json();
+  } catch (e) { return { ok: false, offline: true, error: String(e) }; }
+}
+
+/* ---------- 动作下发 ---------- */
+const MOVE_MAP = {
+  slow: { fwd: '向前慢走1步', back: '向后慢走1步', left: '向左平移1步', right: '向右平移1步' },
+  fast: { fwd: '向前快走1步', back: '向后快走1步', left: '向左平移1步', right: '向右平移1步' }
+};
+
+async function sendAction(name) {
+  if (busy) { toast('上一个动作执行中…', 900); return; }
+  if (!connected) { toast('未连接机器人：' + name); return; }
+  busy = true;
+  try {
+    if (!dryRun && !confirm('真机模式，确认执行「' + name + '」？')) { busy = false; return; }
+    const d = await call('/api/action', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: name, wait_time: 12, confirm: true })
+    });
+    if (d.ok) toast((d.dry_run ? '预演 · ' : '执行 · ') + name, 1100);
+    else toast('❌ ' + (d.rejected || d.error || '失败'));
+  } finally {
+    setTimeout(() => { busy = false; }, 600);
+  }
+}
+function quick(n) { sendAction(n); }
+
+/* ---------- 摇杆 ---------- */
+function setupStick(el, knob, onDir) {
+  let active = false, id = null;
+  const R = () => el.clientWidth * 0.30;   // 最大位移
+
+  function move(cx, cy) {
+    const r = el.getBoundingClientRect();
+    let dx = cx - (r.left + r.width / 2);
+    let dy = cy - (r.top + r.height / 2);
+    const max = R(), len = Math.hypot(dx, dy);
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    return { x: dx / max, y: dy / max };
+  }
+  function end() {
+    active = false; id = null;
+    knob.style.transform = 'translate(0,0)';
+    el.classList.remove('active');
+  }
+  el.addEventListener('pointerdown', e => {
+    active = true; id = e.pointerId; el.setPointerCapture(id);
+    el.classList.add('active'); move(e.clientX, e.clientY);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    const v = move(e.clientX, e.clientY);
+    // 方向判定（死区 0.42）
+    const D = 0.42;
+    if (Math.abs(v.x) < D && Math.abs(v.y) < D) return;
+    if (Math.abs(v.y) >= Math.abs(v.x)) onDir(v.y < 0 ? 'fwd' : 'back');
+    else onDir(v.x < 0 ? 'left' : 'right');
+    // 触发后回中，避免连发
+    end();
+  });
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+setupStick($('stickL'), $('knobL'), dir => {
+  const n = MOVE_MAP[speed][dir];
+  sendAction(n);
+  $('stickL').classList.add('active');
+  setTimeout(() => $('stickL').classList.remove('active'), 160);
+});
+
+setupStick($('stickR'), $('knobR'), dir => {
+  if (dir === 'left') sendAction('向左转动1步');
+  else if (dir === 'right') sendAction('向右转动1步');
+  else if (dir === 'fwd') sendAction('站立');
+  else sendAction('左右晃');
+});
+
+/* ---------- 键盘 ---------- */
+const KEYMAP = {
+  w: 'fwd', s: 'back', a: 'left', d: 'right',
+  arrowup: 'fwd', arrowdown: 'back', arrowleft: 'left', arrowright: 'right'
+};
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (KEYMAP[k]) { e.preventDefault(); sendAction(MOVE_MAP[speed][KEYMAP[k]]); }
+  else if (k === 'q') sendAction('向左转动1步');
+  else if (k === 'e') sendAction('向右转动1步');
+  else if (k === ' ') { e.preventDefault(); doEstop(); }
+  else if (k === '1') quick('挥手');
+  else if (k === '2') quick('拍手');
+  else if (k === '3') quick('鞠躬');
+});
+
+/* ---------- 实体手柄（Gamepad API） ---------- */
+let padPrev = {};
+function pollGamepad() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const p = pads && pads[0];
+  if (p) {
+    // 左摇杆 axes[0],axes[1]；右摇杆 axes[2],axes[3]
+    const lx = p.axes[0] || 0, ly = p.axes[1] || 0;
+    const rx = p.axes[2] || 0, ry = p.axes[3] || 0;
+    const D = 0.55;
+    const fire = (key, act) => {
+      if (act && !padPrev[key]) { sendAction(act); padPrev[key] = true; }
+      else if (!act) padPrev[key] = false;
+    };
+    fire('L_up',    ly < -D ? MOVE_MAP[speed].fwd : null);
+    fire('L_down',  ly >  D ? MOVE_MAP[speed].back : null);
+    fire('L_left',  lx < -D ? MOVE_MAP[speed].left : null);
+    fire('L_right', lx >  D ? MOVE_MAP[speed].right : null);
+    fire('R_left',  rx < -D ? '向左转动1步' : null);
+    fire('R_right', rx >  D ? '向右转动1步' : null);
+    // 按键：0=A 1=B 2=X 3=Y
+    fire('A', p.buttons[0] && p.buttons[0].pressed ? '挥手' : null);
+    fire('B', p.buttons[1] && p.buttons[1].pressed ? '拍手' : null);
+    fire('X', p.buttons[2] && p.buttons[2].pressed ? '鞠躬' : null);
+    fire('Y', p.buttons[3] && p.buttons[3].pressed ? '站立' : null);
+  }
+  requestAnimationFrame(pollGamepad);
+}
+window.addEventListener('gamepadconnected', e => {
+  toast('🎮 手柄已连接：' + e.gamepad.id.slice(0, 32), 3000);
+});
+pollGamepad();
+
+/* ---------- 顶部开关 ---------- */
+function toggleZero() {
+  zeroOn = !zeroOn; dampOn = false;
+  $('cZero').classList.toggle('on', zeroOn);
+  $('cDamp').classList.remove('on');
+  toast(zeroOn ? '零力矩：舵机卸力（可手动摆姿势）' : '零力矩已关闭');
+}
+function toggleDamp() {
+  dampOn = !dampOn; zeroOn = false;
+  $('cDamp').classList.toggle('on', dampOn);
+  $('cZero').classList.remove('on');
+  toast(dampOn ? '阻尼模式：舵机缓阻（柔顺拖动）' : '阻尼已关闭');
+}
+async function doEstop() {
+  if (!confirm('确认急停？请同时准备物理断电！')) return;
+  const d = await call('/api/estop', { method: 'POST' });
+  toast(d.ok ? '🛑 已急停标记' : '急停需机器人在线');
+}
+
+/* ---------- 速度 / 模式 ---------- */
+function toggleSpeed() {
+  speed = speed === 'slow' ? 'fast' : 'slow';
+  $('speedBtn').innerHTML = `<span class="fi">${speed === 'slow' ? '⬇' : '⬆'}</span>${speed === 'slow' ? '低速' : '高速'}`;
+  toast(speed === 'slow' ? '低速模式：慢走' : '高速模式：快走');
+}
+function setMode(m) {
+  mode = m;
+  $('mWalk').classList.toggle('on', m === 'walk');
+  $('mRough').classList.toggle('on', m === 'rough');
+  toast(m === 'walk' ? '走跑模式（平地稳走）' : '越野模式（加大步幅，注意台阶）');
+}
+
+/* ---------- 面板 ---------- */
+const POSE_LIST = ['站立', '坐下', '下蹲', '鞠躬', '稍息立正', '金鸡独立'];
+const FUN_LIST  = ['挥手', '拍手', '飞吻', '庆祝', '欢呼', '献花', '挠头', '拍脑袋',
+                   '左右晃', '摇手臂', '前倒地舞蹈', '大鹏展翅', '敬军礼', '敬队礼'];
+
+function openSheet(kind) {
+  const c = $('sheetCard');
+  if (kind === 'settings') {
+    c.innerHTML = `
+      <span class="close-x" onclick="closeSheet()">✕</span>
+      <h3>设置</h3>
+      <div class="hint">遥控器行为与机器人连接配置</div>
+      <div class="row"><span class="k">机器人地址</span>
+        <input class="txtin" id="apiIn" value="${API}" placeholder="http://192.168.1.130:9000"></div>
+      <div class="row"><span class="k">连接状态</span>
+        <span id="stConn" style="font-weight:700">${connected ? '在线' : '离线'}</span></div>
+      <div class="row"><span class="k">预演模式（不下发动作）</span>
+        <div class="sw ${dryRun ? 'on' : ''}" id="swDry" onclick="toggleDry(this)"></div></div>
+      <div class="row"><span class="k">安全锁</span>
+        <span style="font-weight:700">${locked ? '🔒 已锁定' : '🔓 已解锁'}</span>
+        <button onclick="armRobot()" style="padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer">解锁 5 分钟</button></div>
+      <div class="row"><span class="k">动作执行</span>
+        <span style="color:var(--sub);font-size:12px">单步动作，摇杆每次触发一步</span></div>
+      <div class="row" style="justify-content:flex-end;gap:10px">
+        <button onclick="saveApi()" style="padding:9px 18px;border-radius:11px;border:none;background:var(--cyan);color:#04222c;font-weight:700;cursor:pointer">保存并连接</button>
+      </div>
+      <div class="hint" style="margin-top:14px">
+        <b>实体手柄</b>：通过蓝牙/USB 连接后本页自动识别（Gamepad API）。<br>
+        左摇杆移动 · 右摇杆转向 · A 挥手 · B 拍手 · X 鞠躬 · Y 站立<br>
+        <b>键盘</b>：WASD 移动 · Q/E 转向 · 空格急停 · 1/2/3 挥手/拍手/鞠躬
+      </div>`;
+    $('sheet').classList.add('show');
+    return;
+  }
+  const list = kind === 'pose' ? POSE_LIST : (kind === 'fun' ? FUN_LIST : null);
+  if (!list) { openSheetAll(); return; }
+  const title = kind === 'pose' ? '姿态' : '快捷动作';
+  c.innerHTML = `<span class="close-x" onclick="closeSheet()">✕</span>
+    <h3>${title}</h3>
+    <div class="hint">点击执行。未连接机器人时仅作界面预览。</div>
+    <div class="sheet-grid">${list.map(n => `<button onclick="pick('${n}')">${n}</button>`).join('')}</div>`;
+  $('sheet').classList.add('show');
+}
+
+let ALL_ACTIONS = [];
+async function openSheetAll() {
+  const c = $('sheetCard');
+  if (!ALL_ACTIONS.length && connected) {
+    const d = await call('/api/actions');
+    if (d.ok) ALL_ACTIONS = d.actions;
+  }
+  const groups = {};
+  ALL_ACTIONS.forEach(a => { (groups[a.category_cn] = groups[a.category_cn] || []).push(a); });
+  let html = `<span class="close-x" onclick="closeSheet()">✕</span>
+    <h3>全部动作 <span style="font-size:12px;color:var(--sub)">${ALL_ACTIONS.length || '离线'} 个</span></h3>
+    <div class="hint">来自官方 MOTIONS 字典。点击执行。</div>`;
+  if (!ALL_ACTIONS.length) {
+    html += `<div class="hint" style="color:#ff8b86">未连接机器人，无法加载动作库。请先在设置里填入地址。</div>`;
+    // 离线时展示内置默认
+    POSE_LIST.concat(FUN_LIST).forEach(() => {});
+    html += `<div class="sheet-grid">${POSE_LIST.concat(FUN_LIST).map(n => `<button onclick="pick('${n}')">${n}</button>`).join('')}</div>`;
+  } else {
+    for (const k in groups) {
+      html += `<div style="margin:14px 0 8px;font-size:13px;font-weight:700;color:var(--cyan)">${k}</div>
+        <div class="sheet-grid">${groups[k].map(a => `<button onclick="pick('${a.name}')">${a.emoji} ${a.name}</button>`).join('')}</div>`;
+    }
+  }
+  c.innerHTML = html;
+  $('sheet').classList.add('show');
+}
+function pick(n) { closeSheet(); sendAction(n); }
+function closeSheet() { $('sheet').classList.remove('show'); }
+
+function toggleDry(el) {
+  dryRun = !dryRun;
+  el.classList.toggle('on', dryRun);
+  call('/api/dryrun', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: dryRun }) });
+  toast(dryRun ? '已开启预演（不真下发）' : '已切真机（会真的动）');
+}
+async function armRobot() {
+  const d = await call('/api/arm', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ seconds: 300 }) });
+  toast(d.ok ? '🔓 已解锁 5 分钟' : '解锁需机器人在线');
+}
+function saveApi() {
+  const v = $('apiIn').value.trim();
+  API = v; localStorage.setItem('leju_api', v);
+  toast(v ? '已保存，正在连接…' : '已清空地址');
+  closeSheet(); pollStatus();
+}
+
+/* ---------- 状态轮询 ---------- */
+async function pollStatus() {
+  $('clock').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  const d = await call('/api/status');
+  const cn = $('conn');
+  if (d.ok) {
+    connected = true; cn.className = 'conn ok';
+    cn.textContent = '● 已连接 ' + (d.system && d.system.hostname ? d.system.hostname : '')
+      + (d.power && d.power.undervoltage_now ? ' · 欠压!' : '');
+    // 电量：乐聚无 BMS，用核心电压/温度占位说明
+    let pct = null, src = '';
+    if (d.power && d.power.battery_pct != null) { pct = d.power.battery_pct; src = 'BMS'; }
+    else { pct = null; src = '无BMS'; }
+    if (pct == null) {
+      $('batPct').textContent = '不可读';
+      $('batBar').style.width = '0%';
+      $('vbatNum').textContent = '--';
+      $('vbatFill').style.height = '0%';
+      $('batSrc').textContent = src;
+    } else {
+      $('batPct').textContent = pct + '%';
+      $('batBar').style.width = pct + '%';
+      $('vbatNum').textContent = pct;
+      $('vbatFill').style.height = pct + '%';
+      $('vbat').classList.toggle('low', pct < 20);
+      $('batSrc').textContent = src;
+    }
+    locked = !!(d.gate && d.gate.locked);
+    dryRun = !!(d.gate && d.gate.dry_run);
+  } else {
+    connected = false; cn.className = 'conn bad';
+    cn.textContent = API ? '● 机器人离线' : '● 未配置地址（点右上角 ⚙）';
+    $('batPct').textContent = '--';
+    $('batBar').style.width = '0%';
+    $('vbatNum').textContent = '--';
+    $('vbatFill').style.height = '0%';
+  }
+}
+pollStatus();
+setInterval(pollStatus, 5000);
+</script>
+</body>
+</html>
