@@ -21,7 +21,12 @@
 | `screenshots/isaac_sim_aelos_final.png` | DGX Isaac Sim 6.2.0 加载乐聚本体的最终界面 |
 | `console/` | 公网控制台：语音 + VLA 决策 + 实时 MJPEG |
 | `PUBLIC_ACCESS.md` | 公网部署说明与实测结果 |
-| `VLA_MODEL_AUDIT.md` | 五家 VLA / 世界模型在乐聚上的可用性核查 |
+| `VLA_MODEL_AUDIT.md` | 五家 VLA / 世界模型核查 + LingBot 权重加载 + 2026-11 最新开源调研（十三/十四章） |
+| `world_models/isaac_vla_motion.mp4` | **Isaac Sim × VLA 运动一体化**：官方本体按 VLA 决策切换官方动作（24 秒） |
+| `world_models/isaac_vla_motion.py` | Isaac Sim 中读 state 文件、写 16 关节 `drive:targetPos` 的驱动脚本 |
+| `scripts/lingbot_load_test.py` | LingBot 27GB 权重加载 + policy 初始化实测脚本（GB10 真实跑通） |
+| `docs/CONSOLE_DEPLOY.md` | 公网控制台部署记录 |
+| `docs/frames/` | MuJoCo / 控制台 / DGX 桌面 / Isaac Sim 抽样帧 |
 
 ## 二、10 大类动作（每类 24 秒，合计 240 秒）
 
@@ -132,8 +137,14 @@ isaacsim --exec /home/nvidia/leju_sim/open_aelos_scene.py
 **WALL-OSS 烟雾测试真跑通**：`action shape (32, 26)`，数值 -0.77 ~ 2.60。
 命令见 `VLA_MODEL_AUDIT.md`。注意必须用 `wallx-env`，缺 `qwen_vl_utils`/`torchdiffeq`/`peft` 已补齐。
 
-其余四家真实状态见 `VLA_MODEL_AUDIT.md`：LingBot 权重完整但环境缺失、ZERITH 需授权、FluxVLA 无 Aelos 本体支持、未来智能无可靠来源。
+**LingBot 27GB 权重加载成功**（2026-12-07）：补全 pyarrow/datasets/pydantic/msgpack/websockets 等依赖 + flash-attn SDPA shim 元数据后，`POLICY_INIT_OK in 39.5s`，device `cuda:0`、dtype `bf16`、显存 11.96GB、Eager Attn 兼容 aarch64。开环推理未跑——缺 RobotWin 验证数据且 DGX 无法访问 HuggingFace，不伪造 MSE/MAE。
 
-> 动作空间硬约束：VLA 模型输出 26~40 维带夹爪动作，Aelos 仅 16 自由度无夹爪，权重可加载 ≠ 能驱动本体。
+其余真实状态见 `VLA_MODEL_AUDIT.md`：ZERITH 需授权、FluxVLA 无 Aelos 本体支持、未来智能无可靠来源。
+
+> 动作空间硬约束：VLA 模型输出 14~132 维带夹爪动作，Aelos 仅 16 自由度无夹爪，权重可加载 ≠ 能驱动本体。
+
+## 十一、2026-11 最新开源模型调研（一手核实）
+
+GR00T N1.7（官方支持 DGX Spark GB10）、Cosmos 3 Nano（16B 世界模型）、SenseNova-RoboRSI-27B、HoloBrain-0.5（UniURDF）、τ0-VLA、LingBot 全栈 2.0——许可证、权重开放状态、硬件需求、Aelos 适配性逐项列于 `VLA_MODEL_AUDIT.md` 第十四章。本地 GR00T Spark venv 已验证 `torch 2.10.0 / CUDA True / GB10 / GR00T_IMPORT_OK`，其余因 DGX 出网受限未下载权重，如实标注。
 
 生成时间：2026-12-07 | 生成平台：DGX Spark `spark-a8d2`
