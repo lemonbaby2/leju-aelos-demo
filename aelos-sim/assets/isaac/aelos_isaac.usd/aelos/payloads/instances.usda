@@ -1,0 +1,406 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "robot_base_visual" (
+        prepend references = @./geometries.usd@</Geometries/robot_base_visual>
+    )
+    {
+        over "robot_base_visual"
+        {
+            custom string urdf:name = "robot_base_visual"
+        }
+    }
+
+    def Xform "robot_base_collision" (
+        prepend references = @./geometries.usd@</Geometries/robot_base_collision>
+    )
+    {
+        over "robot_base_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Hand_douji_1_visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_douji_1_visual>
+    )
+    {
+        over "R_Hand_douji_1_visual"
+        {
+            custom string urdf:name = "R_Hand_douji_1_visual"
+        }
+    }
+
+    def Xform "R_Hand_douji_1_collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_douji_1_collision>
+    )
+    {
+        over "R_Hand_douji_1_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Hand_duoji__2__visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_duoji__2__visual>
+    )
+    {
+        over "R_Hand_duoji__2__visual"
+        {
+            custom string urdf:name = "R_Hand_duoji__2__visual"
+        }
+    }
+
+    def Xform "R_Hand_duoji__2__collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_duoji__2__collision>
+    )
+    {
+        over "R_Hand_duoji__2__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Hand_duoji__3__visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_duoji__3__visual>
+    )
+    {
+        over "R_Hand_duoji__3__visual"
+        {
+            custom string urdf:name = "R_Hand_duoji__3__visual"
+        }
+    }
+
+    def Xform "R_Hand_duoji__3__collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Hand_duoji__3__collision>
+    )
+    {
+        over "R_Hand_duoji__3__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Hand_1__visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_1__visual>
+    )
+    {
+        over "L_Hand_1__visual"
+        {
+            custom string urdf:name = "L_Hand_1__visual"
+        }
+    }
+
+    def Xform "L_Hand_1__collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_1__collision>
+    )
+    {
+        over "L_Hand_1__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Hand_duoji__2_visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_duoji__2_visual>
+    )
+    {
+        over "L_Hand_duoji__2_visual"
+        {
+            custom string urdf:name = "L_Hand_duoji__2_visual"
+        }
+    }
+
+    def Xform "L_Hand_duoji__2_collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_duoji__2_collision>
+    )
+    {
+        over "L_Hand_duoji__2_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Hand_duoji__3_visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_duoji__3_visual>
+    )
+    {
+        over "L_Hand_duoji__3_visual"
+        {
+            custom string urdf:name = "L_Hand_duoji__3_visual"
+        }
+    }
+
+    def Xform "L_Hand_duoji__3_collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Hand_duoji__3_collision>
+    )
+    {
+        over "L_Hand_duoji__3_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Leg__1_visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg__1_visual>
+    )
+    {
+        over "R_Leg__1_visual"
+        {
+            custom string urdf:name = "R_Leg__1_visual"
+        }
+    }
+
+    def Xform "R_Leg__1_collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg__1_collision>
+    )
+    {
+        over "R_Leg__1_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Leg_duoji_2_2_visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_2_2_visual>
+    )
+    {
+        over "R_Leg_duoji_2_2_visual"
+        {
+            custom string urdf:name = "R_Leg_duoji_2_2_visual"
+        }
+    }
+
+    def Xform "R_Leg_duoji_2_2_collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_2_2_collision>
+    )
+    {
+        over "R_Leg_duoji_2_2_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Leg_duoji_3__visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_3__visual>
+    )
+    {
+        over "R_Leg_duoji_3__visual"
+        {
+            custom string urdf:name = "R_Leg_duoji_3__visual"
+        }
+    }
+
+    def Xform "R_Leg_duoji_3__collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_3__collision>
+    )
+    {
+        over "R_Leg_duoji_3__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Leg__4_visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg__4_visual>
+    )
+    {
+        over "R_Leg__4_visual"
+        {
+            custom string urdf:name = "R_Leg__4_visual"
+        }
+    }
+
+    def Xform "R_Leg__4_collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg__4_collision>
+    )
+    {
+        over "R_Leg__4_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_Leg_duoji_5__visual" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_5__visual>
+    )
+    {
+        over "R_Leg_duoji_5__visual"
+        {
+            custom string urdf:name = "R_Leg_duoji_5__visual"
+        }
+    }
+
+    def Xform "R_Leg_duoji_5__collision" (
+        prepend references = @./geometries.usd@</Geometries/R_Leg_duoji_5__collision>
+    )
+    {
+        over "R_Leg_duoji_5__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Leg_1__visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_1__visual>
+    )
+    {
+        over "L_Leg_1__visual"
+        {
+            custom string urdf:name = "L_Leg_1__visual"
+        }
+    }
+
+    def Xform "L_Leg_1__collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_1__collision>
+    )
+    {
+        over "L_Leg_1__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_leg_duoji__2_visual" (
+        prepend references = @./geometries.usd@</Geometries/L_leg_duoji__2_visual>
+    )
+    {
+        over "L_leg_duoji__2_visual"
+        {
+            custom string urdf:name = "L_leg_duoji__2_visual"
+        }
+    }
+
+    def Xform "L_leg_duoji__2_collision" (
+        prepend references = @./geometries.usd@</Geometries/L_leg_duoji__2_collision>
+    )
+    {
+        over "L_leg_duoji__2_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Leg_duoji__3_visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_duoji__3_visual>
+    )
+    {
+        over "L_Leg_duoji__3_visual"
+        {
+            custom string urdf:name = "L_Leg_duoji__3_visual"
+        }
+    }
+
+    def Xform "L_Leg_duoji__3_collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_duoji__3_collision>
+    )
+    {
+        over "L_Leg_duoji__3_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Leg__4_visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg__4_visual>
+    )
+    {
+        over "L_Leg__4_visual"
+        {
+            custom string urdf:name = "L_Leg__4_visual"
+        }
+    }
+
+    def Xform "L_Leg__4_collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg__4_collision>
+    )
+    {
+        over "L_Leg__4_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_Leg_douji_5__visual" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_douji_5__visual>
+    )
+    {
+        over "L_Leg_douji_5__visual"
+        {
+            custom string urdf:name = "L_Leg_douji_5__visual"
+        }
+    }
+
+    def Xform "L_Leg_douji_5__collision" (
+        prepend references = @./geometries.usd@</Geometries/L_Leg_douji_5__collision>
+    )
+    {
+        over "L_Leg_douji_5__collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

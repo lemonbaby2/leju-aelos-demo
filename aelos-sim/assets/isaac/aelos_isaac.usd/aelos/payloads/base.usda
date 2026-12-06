@@ -1,0 +1,539 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "Aelos"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Aelos" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "Aelos"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.117934525, -0.07090903, -0.01667816), (0.11737339, 0.05896864, 0.35183755), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.092761815, -0.07090923, -0.016678318), (0.09223552, 0.06004962, 0.3517302)]
+
+    def Scope "Geometry"
+    {
+        def Xform "robot_base"
+        {
+            def Xform "robot_base_visual" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/robot_base_visual>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "robot_base_collision" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/robot_base_collision>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "R_Hand_douji_1"
+            {
+                quatf xformOp:orient = (0.56096864, -0.4304817, 0.5609685, -0.43048114)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.031275, -0.008406, 0.269404)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "R_Hand_douji_1_visual" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/R_Hand_douji_1_visual>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "R_Hand_douji_1_collision" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/R_Hand_douji_1_collision>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "R_Hand_duoji__2_"
+                {
+                    quatf xformOp:orient = (-0.35891804, -0.5043579, 0.49556744, 0.60927325)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0.000001, -0.0415)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "R_Hand_duoji__2__visual" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/R_Hand_duoji__2__visual>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "R_Hand_duoji__2__collision" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/R_Hand_duoji__2__collision>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "R_Hand_duoji__3_"
+                    {
+                        quatf xformOp:orient = (0.8718598, -0.000048725444, 0.00006502233, -0.48975554)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.046365, -0.012425, -0.000001)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "R_Hand_duoji__3__visual" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_Hand_duoji__3__visual>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "R_Hand_duoji__3__collision" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_Hand_duoji__3__collision>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+
+            def Xform "L_Hand_1_"
+            {
+                quatf xformOp:orient = (0.5609947, -0.43044776, 0.56099415, -0.43044776)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.030724, -0.008406, 0.269404)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "L_Hand_1__visual" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/L_Hand_1__visual>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "L_Hand_1__collision" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/L_Hand_1__collision>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "L_Hand_duoji__2"
+                {
+                    quatf xformOp:orient = (-0.0062141228, 0.68458146, -0.17698655, 0.70709646)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0.0415)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "L_Hand_duoji__2_visual" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/L_Hand_duoji__2_visual>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "L_Hand_duoji__2_collision" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/L_Hand_duoji__2_collision>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "L_Hand_duoji__3"
+                    {
+                        quatf xformOp:orient = (0.9999312, 3.0529517e-7, 0.0000018302154, 0.011728716)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.012423, -0.046365, 0.000009)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "L_Hand_duoji__3_visual" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_Hand_duoji__3_visual>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "L_Hand_duoji__3_collision" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_Hand_duoji__3_collision>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+
+            def Xform "R_Leg__1"
+            {
+                quatf xformOp:orient = (0.70105666, -0.70105624, 0.09230286, 0.09230325)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.027275, -0.008406, 0.204407)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "R_Leg__1_visual" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/R_Leg__1_visual>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "R_Leg__1_collision" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/R_Leg__1_collision>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "R_Leg_duoji_2_2"
+                {
+                    quatf xformOp:orient = (0.61238027, -0.18298575, 0.6830195, -0.35354063)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.010612, 0.039604, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "R_Leg_duoji_2_2_visual" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/R_Leg_duoji_2_2_visual>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "R_Leg_duoji_2_2_collision" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/R_Leg_duoji_2_2_collision>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "R_Leg_duoji_3_"
+                    {
+                        quatf xformOp:orient = (0.965924, 1.0166325e-7, 8.8320405e-7, 0.25882578)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.040955, 0.04096, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "R_Leg_duoji_3__visual" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_Leg_duoji_3__visual>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "R_Leg_duoji_3__collision" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_Leg_duoji_3__collision>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "R_Leg__4"
+                        {
+                            quatf xformOp:orient = (0.965934, -4.0023318e-7, 2.3109158e-7, 0.25878862)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.01242, 0.046373, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "R_Leg__4_visual" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_Leg__4_visual>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_Leg__4_collision" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_Leg__4_collision>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_Leg_duoji_5_"
+                            {
+                                quatf xformOp:orient = (-0.68301284, 0.000008460012, 0.70710653, 0.18301314)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0.010613, 0.039607, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "R_Leg_duoji_5__visual" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_Leg_duoji_5__visual>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_Leg_duoji_5__collision" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_Leg_duoji_5__collision>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def Xform "L_Leg_1_"
+            {
+                quatf xformOp:orient = (-0.7010564, 0.7010566, 0.092302814, 0.09230239)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.026725, -0.008406, 0.204407)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "L_Leg_1__visual" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/L_Leg_1__visual>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "L_Leg_1__collision" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/L_Leg_1__collision>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "L_leg_duoji__2"
+                {
+                    quatf xformOp:orient = (0.68300885, 0.0000016482899, 0.7071068, 0.183027)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.010613, 0.039604, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "L_leg_duoji__2_visual" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/L_leg_duoji__2_visual>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "L_leg_duoji__2_collision" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/L_leg_duoji__2_collision>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "L_Leg_duoji__3"
+                    {
+                        quatf xformOp:orient = (0.96592975, -0.0000018093812, 3.0547866e-7, -0.2588044)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.014993, 0.055949, 0.000001)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "L_Leg_duoji__3_visual" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_Leg_duoji__3_visual>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "L_Leg_duoji__3_collision" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_Leg_duoji__3_collision>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "L_Leg__4"
+                        {
+                            quatf xformOp:orient = (0.86603963, 0.0000018793772, 0.0000016017195, -0.49997535)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.012421, 0.046373, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "L_Leg__4_visual" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_Leg__4_visual>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_Leg__4_collision" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_Leg__4_collision>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_Leg_douji_5_"
+                            {
+                                quatf xformOp:orient = (0.6123901, 0.49997023, -0.5000299, 0.35352254)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.039606, 0.010617, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "L_Leg_douji_5__visual" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_Leg_douji_5__visual>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_Leg_douji_5__collision" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_Leg_douji_5__collision>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+}
+

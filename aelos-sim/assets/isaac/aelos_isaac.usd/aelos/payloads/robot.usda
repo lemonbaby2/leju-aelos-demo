@@ -1,0 +1,248 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "Aelos"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "Aelos" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </Aelos/Physics/jointRarm1>,
+        </Aelos/Physics/jointLarm1>,
+        </Aelos/Physics/jointRleg1>,
+        </Aelos/Physics/jointLleg1>,
+        </Aelos/Physics/jointRarm2>,
+        </Aelos/Physics/jointRarm3>,
+        </Aelos/Physics/jointLarm2>,
+        </Aelos/Physics/jointLarm3>,
+        </Aelos/Physics/jointRleg2>,
+        </Aelos/Physics/jointRleg3>,
+        </Aelos/Physics/jointRleg4>,
+        </Aelos/Physics/jointRleg5>,
+        </Aelos/Physics/jointLleg2>,
+        </Aelos/Physics/jointLleg3>,
+        </Aelos/Physics/jointLleg4>,
+        </Aelos/Physics/jointLleg5>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </Aelos/Geometry/robot_base>,
+        </Aelos/Geometry/robot_base/R_Hand_douji_1>,
+        </Aelos/Geometry/robot_base/R_Hand_douji_1/R_Hand_duoji__2_>,
+        </Aelos/Geometry/robot_base/R_Hand_douji_1/R_Hand_duoji__2_/R_Hand_duoji__3_>,
+        </Aelos/Geometry/robot_base/L_Hand_1_>,
+        </Aelos/Geometry/robot_base/L_Hand_1_/L_Hand_duoji__2>,
+        </Aelos/Geometry/robot_base/L_Hand_1_/L_Hand_duoji__2/L_Hand_duoji__3>,
+        </Aelos/Geometry/robot_base/R_Leg__1>,
+        </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2>,
+        </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_>,
+        </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_/R_Leg__4>,
+        </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_/R_Leg__4/R_Leg_duoji_5_>,
+        </Aelos/Geometry/robot_base/L_Leg_1_>,
+        </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2>,
+        </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3>,
+        </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3/L_Leg__4>,
+        </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3/L_Leg__4/L_Leg_douji_5_>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "robot_base" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "R_Hand_douji_1" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "R_Hand_duoji__2_" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "R_Hand_duoji__3_" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "L_Hand_1_" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "L_Hand_duoji__2" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "L_Hand_duoji__3" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+                }
+            }
+
+            over "R_Leg__1" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "R_Leg_duoji_2_2" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "R_Leg_duoji_3_" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "R_Leg__4" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "R_Leg_duoji_5_" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "L_Leg_1_" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "L_leg_duoji__2" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "L_Leg_duoji__3" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "L_Leg__4" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "L_Leg_douji_5_" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "jointRarm1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRarm2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRarm3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLarm1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLarm2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLarm3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRleg1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRleg2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRleg3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRleg4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointRleg5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLleg1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLleg2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLleg3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLleg4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "jointLleg5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

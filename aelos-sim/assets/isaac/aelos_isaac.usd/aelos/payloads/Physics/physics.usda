@@ -1,0 +1,450 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "Aelos"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "Aelos"
+{
+    over "Geometry"
+    {
+        over "robot_base" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [0.001934459393663277, 0.001838448567137859, 0.001785286216796864, -0.00004434612247334961, -0.000020892232417479044, 0.00008662074273337565]
+            bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (0.000247, 0.011615, 0.256682)
+            float3 physics:diagonalInertia = (0.0017208052, 0.0018680093, 0.0019693796)
+            float physics:mass = 0.9
+            quatf physics:principalAxes = (0.69004095, 0.009276251, -0.5823503, -0.4296808)
+
+            over "R_Hand_douji_1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [7.189095854470473e-7, 0.0000017333024321990215, 0.0000023598965288979927, 2.1987458210821737e-7, -2.6605038677425333e-9, -1.931257402722325e-8]
+                point3f physics:centerOfMass = (0.000147, -0.001249, -0.024092)
+                float3 physics:diagonalInertia = (6.733003e-7, 0.0000017782603, 0.000002360548)
+                float physics:mass = 0.01118
+                quatf physics:principalAxes = (-0.102084994, 0.0013177991, 0.016665917, -0.9946352)
+
+                over "R_Hand_duoji__2_" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.000016196537171303816, 0.000023801886561057255, 0.000013466176750647932, -0.000002079838052363282, 2.415348913011148e-7, 1.9489375713580727e-7]
+                    point3f physics:centerOfMass = (-0.009077, -0.002935, 0.001425)
+                    float3 physics:diagonalInertia = (0.000013429014, 0.000015700552, 0.000024335033)
+                    float physics:mass = 0.077
+                    quatf physics:principalAxes = (0.5332265, -0.3955396, -0.58104134, -0.47075358)
+
+                    over "R_Hand_duoji__3_" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.000030353432035417592, 0.00002094598868438726, 0.00001764316474629013, -0.0000027139699350174274, 2.4038461128458934e-8, -5.493160655802873e-7]
+                        point3f physics:centerOfMass = (-0.002876, -0.008362, 0.000058)
+                        float3 physics:diagonalInertia = (0.00001753856, 0.00002032175, 0.000031082276)
+                        float physics:mass = 0.111
+                        quatf physics:principalAxes = (0.024271818, -0.693085, 0.16060862, 0.7023169)
+                    }
+                }
+            }
+
+            over "L_Hand_1_" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [7.189921308124931e-7, 0.000001733262364984794, 0.0000023598540507467756, 2.2006094042889613e-7, -1.4163649751582167e-9, -2.01595371160485e-8]
+                point3f physics:centerOfMass = (0.000651, -0.001322, 0.025034)
+                float3 physics:diagonalInertia = (6.733003e-7, 0.0000017782603, 0.000002360548)
+                float physics:mass = 0.01118
+                quatf physics:principalAxes = (-0.1021869, 0.00095900893, 0.017201174, -0.99461603)
+
+                over "L_Hand_duoji__2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.00002372770387529555, 0.000016270483949512492, 0.000013466412658201019, -0.00000221077445765523, -1.8484953722872243e-7, -2.4433518080904957e-7]
+                    point3f physics:centerOfMass = (-0.002886, -0.009123, -0.001426)
+                    float3 physics:diagonalInertia = (0.000013429014, 0.000015700552, 0.000024335033)
+                    float physics:mass = 0.077
+                    quatf physics:principalAxes = (0.68980217, 0.04995114, 0.7090402, -0.13762158)
+
+                    over "L_Hand_duoji__3" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.000030369813381228348, 0.000020928873894394407, 0.00001764389819047224, -0.000002686218549017256, -2.7951961969124643e-7, -4.712668435819266e-7]
+                        point3f physics:centerOfMass = (-0.003469, -0.010594, -0.000061)
+                        float3 physics:diagonalInertia = (0.00001753856, 0.00002032175, 0.000031082276)
+                        float physics:mass = 0.111
+                        quatf physics:principalAxes = (0.7106776, -0.15768261, -0.6852425, -0.022722537)
+                    }
+                }
+            }
+
+            over "R_Leg__1" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.000003392034295768697, 0.000004262945627210068, 0.0000013282616197824423, 3.412174802678368e-7, -1.1180803669126871e-7, -3.7617098265566734e-9]
+                point3f physics:centerOfMass = (0.003485, 0.016628, -0.00069)
+                float3 physics:diagonalInertia = (0.0000013221476, 0.0000032798587, 0.000004381235)
+                float physics:mass = 0.02118
+                quatf physics:principalAxes = (0.4224941, -0.59066457, -0.39710498, -0.56117886)
+
+                over "R_Leg_duoji_2_2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.00006707061427429282, 0.000060499713100274716, 0.00008841650870269755, 0.000036126041439260036, -9.198696519961068e-8, 8.948307183070676e-7]
+                    point3f physics:centerOfMass = (-0.017556, 0.023636, 0.000174)
+                    float3 physics:diagonalInertia = (0.000027501457, 0.0000884005, 0.000100084886)
+                    float physics:mass = 0.1383
+                    quatf physics:principalAxes = (-0.6336726, -0.65997404, 0.29558423, 0.27481502)
+
+                    over "R_Leg_duoji_3_" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.00002159268247818779, 0.000014667775341399826, 0.000012543106853770385, 0.000002135500296676009, 4.569619975637535e-7, -0.0000011520770391261954]
+                        point3f physics:centerOfMass = (-0.010377, 0.038882, -0.000509)
+                        float3 physics:diagonalInertia = (0.000011853287, 0.0000147503515, 0.000022199927)
+                        float physics:mass = 0.06797
+                        quatf physics:principalAxes = (0.6492144, -0.083352566, -0.7068721, 0.26815087)
+
+                        over "R_Leg__4" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.0000033873541483701636, 0.000004263255320410616, 0.0000012662294015448278, 2.676834773005072e-7, 4.216627573263801e-8, 6.907445023965057e-8]
+                            point3f physics:centerOfMass = (0.003846, 0.01637, 0.000509)
+                            float3 physics:diagonalInertia = (0.0000012640212, 0.0000033122592, 0.0000043405585)
+                            float physics:mass = 0.02118
+                            quatf physics:principalAxes = (-0.5731777, 0.424309, -0.5543395, -0.42911175)
+
+                            over "R_Leg_duoji_5_" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.000027560464524613284, 0.00003999526784369887, 0.000023156317001235845, -0.0000033541127503593153, -4.923533186779345e-7, 3.087388328983586e-7]
+                                point3f physics:centerOfMass = (-0.010649, -0.003383, -0.00003)
+                                float3 physics:diagonalInertia = (0.000023101686, 0.0000267581, 0.000040852265)
+                                float physics:mass = 0.1431
+                                quatf physics:principalAxes = (-0.58804744, 0.4589783, 0.5267547, 0.40751523)
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "L_Leg_1_" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.0000033142746786354416, 0.00000434070509543759, 0.0000013282617686881697, -2.0654616920881668e-7, -9.494806214833392e-8, -5.916300087749645e-8]
+                point3f physics:centerOfMass = (-0.00527, 0.01615, -0.00069)
+                float3 physics:diagonalInertia = (0.0000013221476, 0.0000032798587, 0.000004381235)
+                float physics:mass = 0.02118
+                quatf physics:principalAxes = (0.5533505, -0.46774966, -0.53645766, -0.43269697)
+
+                over "L_leg_duoji__2" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0000934301051073861, 0.00003414022279132613, 0.00008841650817855284, -0.00002090603592685195, 7.289908045069669e-7, 5.27209755650699e-7]
+                    point3f physics:centerOfMass = (0.011688, 0.027009, 0.000174)
+                    float3 physics:diagonalInertia = (0.000027501457, 0.0000884005, 0.000100084886)
+                    float physics:mass = 0.1383
+                    quatf physics:principalAxes = (0.41137975, 0.4237733, -0.58596337, -0.5548242)
+
+                    over "L_Leg_duoji__3" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.000021608887467591305, 0.000014650174293670356, 0.000012544502912096337, 0.0000021070235823212386, 4.880027374202726e-7, -0.0000011442129088610624]
+                        point3f physics:centerOfMass = (-0.010414, 0.038858, -0.000509)
+                        float3 physics:diagonalInertia = (0.000011853287, 0.0000147503515, 0.000022199927)
+                        float physics:mass = 0.06797
+                        quatf physics:principalAxes = (0.6485352, -0.08520015, -0.7080342, 0.26614004)
+
+                        over "L_Leg__4" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.000004263202804452636, 0.0000033874068195940715, 0.0000012662292462788905, -2.677696552969727e-7, -6.906733973013027e-8, 4.2172259533088585e-8]
+                            point3f physics:centerOfMass = (-0.016369, 0.003847, 0.000509)
+                            float3 physics:diagonalInertia = (0.0000012640212, 0.0000033122592, 0.0000043405585)
+                            float physics:mass = 0.02118
+                            quatf physics:principalAxes = (-0.10190484, 0.69200486, -0.09197959, -0.7087203)
+
+                            over "L_Leg_douji_5_" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.00002756049135771424, 0.00003999524101059791, 0.000023156317001235845, -0.000003354162489465255, -4.923545536293272e-7, 3.087368634826142e-7]
+                                point3f physics:centerOfMass = (0.009152, 0.001923, -0.000031)
+                                float3 physics:diagonalInertia = (0.000023101686, 0.0000267581, 0.000040852265)
+                                float physics:mass = 0.1431
+                                quatf physics:principalAxes = (-0.5880482, 0.45897722, 0.5267556, 0.40751404)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "jointRarm1" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Hand_douji_1>
+            point3f physics:localPos0 = (-0.031275, -0.008406, 0.269404)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.56096864, -0.4304817, 0.5609685, -0.43048114)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRarm2" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Hand_douji_1>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Hand_douji_1/R_Hand_duoji__2_>
+            point3f physics:localPos0 = (0, 0.000001, -0.0415)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.35891804, -0.5043579, 0.49556744, 0.60927325)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRarm3" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Hand_douji_1/R_Hand_duoji__2_>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Hand_douji_1/R_Hand_duoji__2_/R_Hand_duoji__3_>
+            point3f physics:localPos0 = (-0.046365, -0.012425, -0.000001)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.8718598, -0.000048725444, 0.00006502233, -0.48975554)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLarm1" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Hand_1_>
+            point3f physics:localPos0 = (0.030724, -0.008406, 0.269404)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.5609947, -0.43044776, 0.56099415, -0.43044776)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLarm2" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Hand_1_>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Hand_1_/L_Hand_duoji__2>
+            point3f physics:localPos0 = (-6.938894e-18, 0, 0.0415)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.0062141228, 0.68458146, -0.17698655, 0.70709646)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLarm3" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Hand_1_/L_Hand_duoji__2>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Hand_1_/L_Hand_duoji__2/L_Hand_duoji__3>
+            point3f physics:localPos0 = (-0.012423, -0.046365, 0.000009)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.9999312, 3.0529517e-7, 0.0000018302154, 0.011728716)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRleg1" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Leg__1>
+            point3f physics:localPos0 = (-0.027275, -0.008406, 0.204407)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70105666, -0.70105624, 0.09230286, 0.09230325)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRleg2" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Leg__1>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2>
+            point3f physics:localPos0 = (0.010612, 0.039604, -1.7347235e-18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.61238027, 0.18298575, -0.6830195, 0.35354063)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRleg3" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_>
+            point3f physics:localPos0 = (-0.040955, 0.04096, 3.469447e-18)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.965924, 1.0166324e-7, 8.83204e-7, 0.25882578)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRleg4" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_/R_Leg__4>
+            point3f physics:localPos0 = (-0.01242, 0.046373, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.965934, 4.0023318e-7, -2.3109158e-7, -0.25878862)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointRleg5" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_/R_Leg__4>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/R_Leg__1/R_Leg_duoji_2_2/R_Leg_duoji_3_/R_Leg__4/R_Leg_duoji_5_>
+            point3f physics:localPos0 = (0.010613, 0.039607, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.68301284, 0.000008460012, 0.70710653, 0.18301314)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLleg1" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Leg_1_>
+            point3f physics:localPos0 = (0.026725, -0.008406, 0.204407)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.7010564, 0.7010566, 0.092302814, 0.09230239)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLleg2" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Leg_1_>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2>
+            point3f physics:localPos0 = (-0.010613, 0.039604, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.68300885, -0.0000016482898, -0.7071068, -0.183027)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLleg3" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3>
+            point3f physics:localPos0 = (0.014993, 0.055949, 0.000001)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.96592975, 0.0000018093812, -3.0547866e-7, 0.2588044)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLleg4" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3/L_Leg__4>
+            point3f physics:localPos0 = (-0.012421, 0.046373, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.86603963, 0.0000018793772, 0.0000016017195, -0.49997535)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "jointLleg5" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3/L_Leg__4>
+            custom rel physics:body1
+            append rel physics:body1 = </Aelos/Geometry/robot_base/L_Leg_1_/L_leg_duoji__2/L_Leg_duoji__3/L_Leg__4/L_Leg_douji_5_>
+            point3f physics:localPos0 = (-0.039606, 0.010617, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.6123901, -0.49997023, 0.5000299, -0.35352254)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+

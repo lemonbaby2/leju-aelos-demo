@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>乐聚 Aelos · 语音交互 + VLA 仿真控制台</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#121722; --card:#161c28; --line:#232c3d;
+  --fg:#e8eef8; --dim:#93a1b8; --accent:#4da3ff; --ok:#39d98a; --warn:#ffb020; --err:#ff5c5c;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16233a 0%,var(--bg) 55%);
+  color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 20px 60px}
+header h1{font-size:24px;margin:0 0 6px}
+header p{margin:0;color:var(--dim);font-size:13px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.badge{font:12px/1 var(--mono);color:var(--dim);border:1px solid var(--line);
+  background:#0e131c;padding:7px 11px;border-radius:999px}
+.badge b{color:var(--accent)}
+.badge.net b{color:var(--ok)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.player{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.player img{display:block;width:100%;background:#000;aspect-ratio:4/3;object-fit:contain}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pbar .name{font-weight:600;font-size:14px}
+.pbar .meta{font:12px var(--mono);color:var(--dim)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:13px system-ui;color:var(--fg);background:#1b2331;border:1px solid var(--line);
+  border-radius:9px;padding:9px 10px;cursor:pointer;transition:.15s}
+button:hover{background:#243044;border-color:#33415a}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.active{background:#1e3a5f;border-color:var(--accent);color:#cfe6ff}
+button.rec{background:#3a1f1f;border-color:#6b2b2b}
+button.rec.on{background:#7a2020;border-color:var(--err);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.log{font:12px/1.7 var(--mono);color:var(--dim);background:#0d121a;border:1px solid var(--line);
+  border-radius:9px;padding:10px;height:200px;overflow-y:auto;white-space:pre-wrap}
+.log .t{color:#5f7290}
+.log .ok{color:var(--ok)}
+.log .err{color:var(--err)}
+.log .hl{color:var(--accent)}
+input[type=text]{width:100%;font:13px system-ui;color:var(--fg);background:#0d121a;
+  border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px}
+.hint{font:12px var(--mono);color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>乐聚 Aelos · 语音交互 + VLA 仿真控制台</h1>
+  <p>官方本体（16 自由度 STL 网格）· MuJoCo 物理仿真 · Whisper 语音识别 · Qwen3-VL 视觉决策</p>
+  <div class="badges">
+    <span class="badge">本体 <b>Aelos 官方</b></span>
+    <span class="badge">动作源 <b>LET-HumanMotion</b></span>
+    <span class="badge">渲染 <b>EGL / 25fps</b></span>
+    <span class="badge net" id="bnet">通道 <b>检测中</b></span>
+    <span class="badge" id="bstate">状态 <b>--</b></span>
+  </div>
+</header>
+
+<div class="layout">
+  <div>
+    <div class="player">
+      <img id="stream" alt="Aelos 仿真画面" />
+      <div class="pbar">
+        <span class="name" id="alabel">行走</span>
+        <span class="meta" id="ameta">frame -- / --</span>
+        <span class="meta" style="margin-left:auto" id="clock"></span>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>动作库（10 类官方动作）</h2>
+      <div class="grid" id="actions"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>语音交互</h2>
+      <button id="recBtn" class="rec" style="width:100%">点击开始录音</button>
+      <div class="hint" id="recHint">录音 → Whisper 识别 → VLA 选动作</div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h2>VLA 文本指令</h2>
+      <input type="text" id="cmd" placeholder="例如：跳个舞 / 打一套拳 / 走两步" />
+      <button style="width:100%" id="sendBtn">发送给 VLA</button>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h2>运行日志</h2>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ---------- 路径基址：兼容 / 与 /aelos 前缀 ---------- */
+const BASE = (() => {
+  let p = location.pathname;
+  if (!p.endsWith('/')) {
+    const last = p.split('/').pop();
+    p = last.includes('.') ? p.slice(0, p.length - last.length) : p + '/';
+  }
+  return p;
+})();
+
+const $ = id => document.getElementById(id);
+const logEl = $('log');
+function log(msg, cls='') {
+  const t = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+  const div = document.createElement('div');
+  div.innerHTML = `<span class="t">[${t}]</span> <span class="${cls}">${msg}</span>`;
+  logEl.appendChild(div);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function setState(txt){ $('bstate').innerHTML = '状态 <b>'+txt+'</b>'; }
+function setNet(txt, good){ $('bnet').innerHTML = '通道 <b>'+txt+'</b>'; $('bnet').style.borderColor = good ? '#2c5f45' : '#5f2c2c'; }
+
+/* ---------- 画面：先试 MJPEG，被缓冲则降级为快照轮询 ---------- */
+let fallbackTimer = null, usingFallback = false;
+const imgEl = $('stream');
+
+function startMjpeg(){
+  usingFallback = false;
+  let got = false;
+  imgEl.onload = () => { got = true; clearTimeout(fallbackTimer); setNet('MJPEG 流', true); };
+  imgEl.onerror = () => { if(!got) switchToSnapshot('MJPEG 加载失败'); };
+  imgEl.src = BASE + 'stream?_=' + Date.now();
+  fallbackTimer = setTimeout(() => {
+    if (!got || imgEl.naturalWidth === 0) switchToSnapshot('MJPEG 被代理缓冲');
+  }, 4000);
+}
+
+function switchToSnapshot(reason){
+  if (usingFallback) return;
+  usingFallback = true;
+  clearTimeout(fallbackTimer);
+  log(reason + ' → 改用快照轮询 10fps', 'err');
+  setNet('快照轮询', false);
+  let busy = false;
+  setInterval(() => {
+    if (busy) return;
+    busy = true;
+    const probe = new Image();
+    probe.onload = () => { imgEl.src = probe.src; busy = false; setNet('快照轮询', true); };
+    probe.onerror = () => { busy = false; };
+    probe.src = BASE + 'frame.jpg?_=' + Date.now();
+  }, 100);
+}
+
+/* ---------- 动作库 ---------- */
+async function loadActions(){
+  try{
+    const r = await fetch(BASE + 'actions');
+    const list = await r.json();
+    const box = $('actions'); box.innerHTML='';
+    list.forEach(a=>{
+      const b = document.createElement('button');
+      b.textContent = a.label;
+      b.dataset.key = a.key;
+      b.title = a.frames + ' 帧';
+      b.onclick = ()=>switchAction(a.key, a.label);
+      box.appendChild(b);
+    });
+  }catch(e){ log('动作库加载失败 '+e, 'err'); }
+}
+async function switchAction(key, label){
+  try{
+    const r = await fetch(BASE + 'action/' + key, {method:'POST'});
+    const d = await r.json();
+    if(d.ok){
+      document.querySelectorAll('#actions button').forEach(b=>b.classList.toggle('active', b.dataset.key===key));
+      $('alabel').textContent = d.label;
+      log('切换动作 → <span class="hl">'+d.label+'</span>', 'ok');
+    }
+  }catch(e){ log('切换失败 '+e, 'err'); }
+}
+
+async function poll(){
+  try{
+    const r = await fetch(BASE + 'state', {cache:'no-store'});
+    const d = await r.json();
+    $('alabel').textContent = d.label;
+    $('ameta').textContent = `frame ${d.frame} / ${d.total}`;
+    setState(d.label + (d.err ? ' ⚠' : ''));
+    document.querySelectorAll('#actions button').forEach(b=>b.classList.toggle('active', b.dataset.key===d.action));
+  }catch(e){ setState('离线'); }
+}
+setInterval(poll, 800);
+setInterval(()=>{$('clock').textContent = new Date().toLocaleTimeString('zh-CN',{hour12:false});}, 1000);
+
+/* ---------- 语音 ---------- */
+let mediaRecorder=null, chunks=[], recording=false;
+const recBtn = $('recBtn');
+recBtn.onclick = async ()=>{
+  if(!recording){
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRecorder = new MediaRecorder(stream);
+      chunks=[];
+      mediaRecorder.ondataavailable = e=>chunks.push(e.data);
+      mediaRecorder.onstop = async ()=>{
+        const blob = new Blob(chunks, {type:'audio/webm'});
+        stream.getTracks().forEach(t=>t.stop());
+        log('录音结束 '+Math.round(blob.size/1024)+'KB，上传识别…');
+        recBtn.textContent='识别中，请稍候…'; recBtn.disabled=true;
+        const fd = new FormData(); fd.append('file', blob, 'voice.webm');
+        try{
+          const r = await fetch(BASE + 'voice', {method:'POST', body:fd});
+          const d = await r.json();
+          if(d.ok) log('识别："<span class="hl">'+d.text+'</span>" → '+d.label, 'ok');
+          else log('失败：'+JSON.stringify(d), 'err');
+        }catch(e){ log('请求失败 '+e, 'err'); }
+        recBtn.textContent='点击开始录音';
+        recBtn.classList.remove('on'); recBtn.disabled=false;
+        recording=false;
+      };
+      mediaRecorder.start();
+      recording=true;
+      recBtn.textContent='● 录音中… 点击停止';
+      recBtn.classList.add('on');
+      log('开始录音');
+    }catch(e){ log('麦克风不可用：'+e+'（需 HTTPS 与授权）', 'err'); }
+  }else{
+    mediaRecorder.stop(); recording=false;
+  }
+};
+
+/* ---------- VLA ---------- */
+$('sendBtn').onclick = async ()=>{
+  const text = $('cmd').value.trim();
+  if(!text) return;
+  log('VLA 指令："<span class="hl">'+text+'</span>"');
+  $('sendBtn').disabled = true; $('sendBtn').textContent = 'VLA 推理中…';
+  const fd = new FormData(); fd.append('text', text);
+  try{
+    const r = await fetch(BASE + 'vla', {method:'POST', body:fd});
+    const d = await r.json();
+    if(d.ok) log('VLA 决策 → <span class="ok">'+d.label+'</span>', 'ok');
+    else log('VLA 未匹配：'+JSON.stringify(d), 'err');
+  }catch(e){ log('请求失败 '+e, 'err'); }
+  $('sendBtn').disabled = false; $('sendBtn').textContent = '发送给 VLA';
+};
+$('cmd').addEventListener('keydown', e=>{ if(e.key==='Enter') $('sendBtn').click(); });
+
+/* ---------- 启动 ---------- */
+startMjpeg();
+loadActions();
+poll();
+log('控制台就绪 · 基址 '+BASE+' · 画面来自 MuJoCo EGL 实时渲染');
+</script>
+</body>
+</html>

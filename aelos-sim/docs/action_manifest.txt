@@ -1,0 +1,10 @@
+Locomotion	Locomotion/Action_Transition(Walk_Jump_Climb_Walk)/Take_064_HuangMingXuan_to_soma_ZYX.csv	T=1290	frames=576
+Emotion_Social	Emotion_Social/Bowing/Take_185_CaiZhaiJun_to_soma_ZYX.csv	T=1158	frames=576
+Ground_Motion	Ground_Motion/Bear_Crawling/Take_223_HuangMingXuan_to_soma_ZYX.csv	T=1131	frames=576
+Object_Interaction	Object_Interaction/Ball_Control/Take_488_BaiBing_to_soma_ZYX.csv	T=955	frames=576
+Performance	Performance/Arm_Trajectory_Drawing/Take_192_gaoyinuo_to_soma_ZYX.csv	T=737	frames=576
+Dance	Dance/D0324_Happy Worship/Take_084_Skeleton1_to_soma_ZYX.csv	T=3514	frames=576
+Combat	Combat/Blocking/Take_314_FanJiaWei_to_soma_ZYX.csv	T=2774	frames=576
+Jumping	Jumping/Jumping_Movements/Take_269_BaiHanYue_to_soma_ZYX.csv	T=719	frames=576
+Wushu	Wushu/Basic_Fist/Take_017_nan_to_soma_ZYX.csv	T=6631	frames=576
+Balance	Balance/Balance_and_Stability_Control/Take_293_BaiHanYue_to_soma_ZYX.csv	T=626	frames=576
