@@ -73,6 +73,11 @@ opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw;text-ali
 .banner{background:linear-gradient(135deg,#fff4e0,#ffe4ec);border:2px solid #ffd9a8;border-radius:16px;
 padding:14px 18px;margin-bottom:16px;font-size:13px}
 .banner b{color:#c2185b}
+.connmsg{font-size:12px;margin-top:8px;color:var(--sub);word-break:break-word}
+.connmsg.ok{color:#1c8a5a}
+.connmsg.err{color:#c0392b}
+.cmdout{margin-top:10px;padding:10px 13px;border-radius:12px;background:var(--bg);font-size:12.5px;white-space:pre-wrap;word-break:break-word;line-height:1.75}
+button.rec{background:#ffe0e6;border-color:var(--pink);color:#c2185b}
 </style>
 </head>
 <body>
@@ -121,12 +126,19 @@ padding:14px 18px;margin-bottom:16px;font-size:13px}
     <section class="card">
       <h2>🔗 接入机器人</h2>
       <div class="inputrow">
-        <input type="text" id="apiBase" placeholder="例：https://xxx.trycloudflare.com 或 http://192.168.1.130:9000">
+        <input type="text" id="apiBase" placeholder="机器人地址，例：https://10.241.104.139:8443" onkeydown="if(event.key==='Enter')saveApi()">
         <button class="primary" onclick="saveApi()">保存并连接</button>
         <button onclick="clearApi()">断开</button>
       </div>
+      <div class="inputrow">
+        <button class="sm" onclick="presetApi('https://10.241.104.139:8443')">🤖 一键填机器人 HTTPS 地址</button>
+        <button class="sm" onclick="testApi()">🔎 测试连接</button>
+      </div>
+      <div class="connmsg" id="connMsg">未配置地址</div>
       <div class="note blue">
-        填入机器人控制台地址后，本页会读取实时状态并下发动作。留空则保持静态浏览。
+        填入机器人控制台地址（推荐 <b>https://10.241.104.139:8443</b>）后，本页会读取实时状态并下发动作。
+        本页是 HTTPS：填 <b>http://</b> 地址会被浏览器拦截（混合内容），请用 https 地址；
+        首次用机器人 HTTPS，先用手机打开 <b>https://10.241.104.139:8443/install</b> 安装根证书再回来连接。
         地址只保存在你自己的浏览器里。
       </div>
     </section>
@@ -155,6 +167,17 @@ padding:14px 18px;margin-bottom:16px;font-size:13px}
         <div class="st"><div class="k">ROS</div><div class="v" id="sRos">--</div></div>
         <div class="st"><div class="k">已执行</div><div class="v" id="sAct">--</div></div>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>🎤 文字 / 语音指令</h2>
+      <div class="inputrow">
+        <input type="text" id="cmdInput" placeholder="输入指令，例：播放好心情 / 双手机械运动 / 组合动作 / 敬军礼" onkeydown="if(event.key==='Enter')sendCmd()">
+        <button id="micBtn" onclick="toggleVoice()">🎤 语音</button>
+        <button class="primary" onclick="sendCmd()">发送</button>
+      </div>
+      <div class="cmdout" id="cmdOut">输入文字或点「🎤 语音」说话 → 识别出的文字会填进输入框，可改字后点「发送」。指令走机器人 /api/control/command（与机器人自己的语音口令同一套解析）。</div>
+      <div class="note">🎤 语音：点一下开始录音，再点一下结束（最长 10 秒）；识别出的文字填进输入框，可修改后再发送。发音不准时直接打字最稳。需要浏览器麦克风权限。</div>
     </section>
 
     <section class="card">
@@ -221,16 +244,48 @@ async function call(path,opt){
   try{
     const ctl=new AbortController();
     const timer=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch(API.replace(/\/$/,'')+path,Object.assign({},opt||{},{signal:ctl.signal}));
+    const r=await fetch(API.replace(/\/$/,'')+path,Object.assign({cache:'no-store'},opt||{},{signal:ctl.signal}));
     clearTimeout(timer);
-    return await r.json();
+    let d={};
+    try{ d=await r.json(); }catch(_e){ d={ok:false,error:'HTTP '+r.status}; }
+    if(d&&typeof d==='object') d._http=r.status;
+    return d;
   }catch(e){ return {ok:false,offline:true,error:String(e)} }
 }
 
-async function checkConn(){
-  const d=await call('/api/status');
-  connected=!!d.ok;
+function setConnMsg(t,cls){const e=$('connMsg');if(!e)return;e.textContent=t;e.className='connmsg'+(cls?' '+cls:'')}
+
+function normApi(v){
+  v=(v||'').trim().replace(/\/+$/,'');
+  if(!v) return '';
+  if(!/^https?:\/\//i.test(v)) v='https://'+v;
+  return v;
+}
+
+async function checkConn(verbose){
   const p=$('pConn');
+  if(!API){
+    connected=false;
+    p.textContent='未连接'; p.className='pill off';
+    $('sConn').textContent='未配置';
+    ['sTemp','sMem','sUv','sRos','sAct'].forEach(k=>$(k).textContent='--');
+    setConnMsg('未配置机器人地址（可在「接入机器人」里点一键填入）','');
+    $('clock').textContent=new Date().toLocaleTimeString('zh-CN');
+    return;
+  }
+  if(location.protocol==='https:' && /^http:\/\//i.test(API)){
+    connected=false;
+    p.textContent='未连接'; p.className='pill off';
+    $('sConn').textContent='地址被拦截';
+    ['sTemp','sMem','sUv','sRos','sAct'].forEach(k=>$(k).textContent='--');
+    setConnMsg('❌ 本页是 HTTPS，浏览器会拦截 http:// 地址（混合内容）。请把地址改成 https://<机器人IP>:8443 再连接。','err');
+    $('clock').textContent=new Date().toLocaleTimeString('zh-CN');
+    return;
+  }
+  const t0=performance.now();
+  const d=await call('/api/status');
+  const ms=Math.round(performance.now()-t0);
+  connected=!!d.ok;
   p.textContent=connected?'✅ 已连接':'未连接';
   p.className='pill '+(connected?'dry':'off');
   if(connected){
@@ -245,20 +300,26 @@ async function checkConn(){
     $('pLock').textContent=locked?'🔒 锁定':'🔓 已解锁';
     $('pLock').className='pill '+(locked?'lock':'dry');
     $('pDry').textContent=dryRun?'🧪 预演':'⚡ 真机';
+    setConnMsg('✅ 已连接 '+API+' · 延迟 '+ms+' ms','ok');
   }else{
-    $('sConn').textContent=API?'离线':'未配置';
+    $('sConn').textContent='离线';
     ['sTemp','sMem','sUv','sRos','sAct'].forEach(k=>$(k).textContent='--');
+    let why=d&&d.error?('：'+d.error):'';
+    setConnMsg('❌ 连接失败'+why+'（'+ms+' ms）。检查：①手机与机器人同一 WiFi ②地址是否 https://10.241.104.139:8443 ③手机是否已信任机器人根证书（/install）④机器人语音服务是否在运行','err');
   }
   $('clock').textContent=new Date().toLocaleTimeString('zh-CN');
 }
 
 function saveApi(){
-  const v=$('apiBase').value.trim();
-  API=v; localStorage.setItem('leju_api',v);
+  const v=normApi($('apiBase').value);
+  API=v; $('apiBase').value=v;
+  if(v) localStorage.setItem('leju_api',v); else localStorage.removeItem('leju_api');
   toast(v?'已保存，正在连接…':'已清空');
-  checkConn();
+  checkConn(true);
 }
-function clearApi(){$('apiBase').value='';API='';localStorage.removeItem('leju_api');toast('已断开');checkConn()}
+function clearApi(){$('apiBase').value='';API='';localStorage.removeItem('leju_api');toast('已断开');checkConn(true)}
+function presetApi(u){$('apiBase').value=u;saveApi()}
+async function testApi(){await saveApi()}
 
 async function arm(s){
   const d=await call('/api/arm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seconds:s})});
@@ -316,6 +377,88 @@ async function sendChat(){
   box.scrollTop=box.scrollHeight;
 }
 
+// ---- 文字 / 语音指令控制块 ----
+function _cmdShow(t,cls){const o=$('cmdOut');o.textContent=t;o.className='cmdout'+(cls?' '+cls:'')}
+async function sendCmd(){
+  const q=($('cmdInput').value||'').trim();
+  if(!q){toast('请输入指令');return;}
+  if(!API){toast('未接入机器人，请先在「接入机器人」填地址');return;}
+  if(location.protocol==='https:' && /^http:\/\//i.test(API)){_cmdShow('❌ 本页是 HTTPS，不能连接 http:// 地址，请改用 https://…:8443');return;}
+  _cmdShow('📤 传给机器人：'+q+'\n…');
+  try{
+    const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),30000);
+    const r=await fetch(API.replace(/\/$/,'')+'/api/control/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:q,source:'web',voice:false,pre_say:true}),signal:ctl.signal,cache:'no-store'});
+    clearTimeout(timer);
+    const d=await r.json();
+    if(!d.ok){_cmdShow('📤 '+q+'\n❌ '+(d.error||d.reply||'执行失败'));toast('❌ 执行失败');return;}
+    const L=['📤 传给机器人：'+q];
+    if(d.intent==='music'){
+      let m='🎵 音乐指令：'+(d.action||'');
+      if(d.music&&d.music.playing) m+=' → 正在播放《'+String(d.music.playing).replace(/\.[^.]+$/,'')+'》';
+      if(d.music&&!d.music.ok&&d.music.error) m+=' ⚠ '+d.music.error;
+      L.push(m);
+    }else if(d.matched&&d.matched.name){
+      L.push('⚙️ 命令解析：动作「'+d.matched.name+'」'+(d.board_flashed===false?' ⚠ 未烧录':' · 已烧录 ✅'));
+    }else if(d.intent){L.push('⚙️ 意图：'+d.intent);}
+    if(d.pre_say) L.push('🗣️ 回话：'+d.pre_say+(d.pre_say_played===false?'（未播）':''));
+    if(d.reply) L.push('💬 '+d.reply);
+    if(d.action_result&&d.action_result.dispatched===false) L.push('⚠️ 下发未成功：'+(d.action_result.error||''));
+    if(d.ms!=null) L.push('⏱ '+d.ms+' ms');
+    _cmdShow(L.join('\n'));
+    toast(d.intent==='music'?'🎵 已发送':(d.matched&&d.matched.name?('▶️ 已下发：'+d.matched.name):'✅ 已发送'));
+  }catch(e){_cmdShow('📤 '+q+'\n❌ 连接失败：'+e+'（检查机器人是否在线）');toast('❌ 连接失败');}
+}
+
+let _rec=null,_recChunks=[],_recTimer=null,_recStream=null;
+function _micUi(on){const b=$('micBtn');if(!b)return;b.textContent=on?'⏹ 结束录音':'🎤 语音';b.classList.toggle('rec',!!on)}
+function toggleVoice(){ if(_rec&&_rec.state==='recording'){_rec.stop();return;} startVoice(); }
+async function startVoice(){
+  if(!API){toast('未接入机器人，请先填地址');return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){_cmdShow('❌ 这个浏览器不支持网页录音，请直接用文字输入');toast('不支持网页录音');return;}
+  try{ _recStream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ _cmdShow('❌ 麦克风打不开：'+((e&&e.name)||e)+'\n（需要允许麦克风权限；用 https 打开本页）'); toast('麦克风打不开'); return; }
+  _recChunks=[];
+  let mm='';
+  try{
+    const cands=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus',''];
+    for(const c of cands){
+      if(c && window.MediaRecorder.isTypeSupported && !MediaRecorder.isTypeSupported(c)) continue;
+      try{ _rec=c?new MediaRecorder(_recStream,{mimeType:c}):new MediaRecorder(_recStream); mm=c; break; }catch(_e){}
+    }
+  }catch(_e){ _rec=null; }
+  if(!_rec){ try{_recStream.getTracks().forEach(t=>t.stop());}catch(_e){} _recStream=null; _cmdShow('❌ 录音初始化失败，请改用文字输入'); return; }
+  _rec.ondataavailable=ev=>{ if(ev.data&&ev.data.size) _recChunks.push(ev.data); };
+  _rec.onstop=async()=>{
+    clearTimeout(_recTimer); _micUi(false);
+    try{_recStream.getTracks().forEach(t=>t.stop());}catch(_e){}
+    const blob=new Blob(_recChunks,{type:mm||'audio/webm'});
+    _rec=null; _recStream=null;
+    if(!blob.size){ _cmdShow('🎙 没录到声音，请靠近麦克风重试'); return; }
+    _cmdShow('🧠 语音识别中…（'+Math.round(blob.size/1024)+' KB）');
+    try{
+      const fd=new FormData(); fd.append('file',blob,'cmd.webm');
+      const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),40000);
+      const r=await fetch(API.replace(/\/$/,'')+'/api/asr_file',{method:'POST',body:fd,signal:ctl.signal});
+      clearTimeout(timer);
+      const d=await r.json();
+      if(d.ok&&d.text){
+        $('cmdInput').value=d.text;
+        _cmdShow('🎤 识别到：'+d.text+'\n（可修改文字后点「发送」；或点输入框按回车）');
+        $('cmdInput').focus();
+        toast('🎤 '+d.text);
+      }else{
+        _cmdShow('❌ 没听清：'+(d.err||'识别为空')+'\n请重试，或直接在输入框打字发送');
+        toast('识别失败');
+      }
+    }catch(e){ _cmdShow('❌ 语音上传/识别失败：'+e+'\n请重试，或直接打字发送'); }
+  };
+  try{
+    _rec.start(); _micUi(true);
+    _cmdShow('🎙 录音中… 说完请再点一次「⏹ 结束录音」（最长 10 秒）');
+    _recTimer=setTimeout(()=>{ if(_rec&&_rec.state==='recording') _rec.stop(); },10000);
+  }catch(e){ _micUi(false); _cmdShow('❌ 开始录音失败：'+e); }
+}
+
 async function snap(cam){
   window._cam=cam;
   const img=$('cam');
@@ -323,8 +466,12 @@ async function snap(cam){
   img.src=API.replace(/\/$/,'')+'/api/camera/snap?cam='+cam+'&t='+Date.now();
 }
 
-$('apiBase').value=API;
-checkConn();setInterval(checkConn,8000);
+(function(){
+  const fromUrl=new URLSearchParams(location.search).get('api');
+  if(fromUrl){ API=normApi(fromUrl); localStorage.setItem('leju_api',API); }
+  $('apiBase').value=API;
+  checkConn(true); setInterval(checkConn,8000);
+})();
 </script>
 </body>
 </html>
